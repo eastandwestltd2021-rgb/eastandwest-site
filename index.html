@@ -74,7 +74,7 @@
 
   .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .service { border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
-  .service .top { height: 170px; background-size: cover; background-position: center; background: linear-gradient(135deg, var(--navy), var(--sky)); }
+  .service .top { height: 150px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 18px 22px; background: linear-gradient(135deg, var(--navy), var(--sky)); }
   .service:nth-child(2) .top { background: linear-gradient(135deg, var(--sky), var(--sky2)); }
   .service:nth-child(3) .top { background: linear-gradient(135deg, var(--orange), var(--orange2)); }
   .service:nth-child(4) .top { background: linear-gradient(135deg, var(--navy2), var(--orange)); }
@@ -155,6 +155,9 @@
   .lead, .sub, .head p, p, li, .feature p, .service p, .step p, .faq p { color: #3A4A60 !important; font-family: "Heebo", system-ui, Arial, sans-serif; font-weight: 400; }
   .feature, .service, .step, .card, .faq details { background: #FFFFFF !important; border: 1px solid #E8E0D2 !important; box-shadow: 0 10px 30px -18px rgba(11,37,69,.25); }
   .feature .ico { background: #E6F6FA !important; color: #1D9DBC !important; }
+  .service .top::before { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); top: -60px; left: -40px; }
+  .service .top::after { content: ''; position: absolute; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.12); bottom: -40px; right: -30px; }
+  .top-label { position: relative; z-index: 1; color: #fff; font-weight: 900; font-size: 26px; letter-spacing: -.01em; font-family: 'Heebo', system-ui, Arial, sans-serif; text-shadow: 0 2px 14px rgba(0,0,0,.2); }
   .service .body a, .service a, .card a { color: #1D7E9A !important; font-weight: 800; }
   .faq summary { color: #0B2545 !important; font-size: 19px; }
   .faq details { border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
@@ -276,12 +279,12 @@
         <p>כל חבילה מותאמת אישית. ספרו לנו מה אתם מחפשים, ונחזור עם הצעה.</p>
       </div>
       <div class="services">
-        <div class="service"><div class="top" style="background-image:url(media/card-family.jpg)" role="img" aria-label="נופש משפחתי בתאילנד"></div><div class="body"><h3>נופש משפחתי</h3><p>חבילות הכול כלול, מלונות עם פארק מים לילדים, וטיסה כלולה.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
-        <div class="service"><div class="top" style="background-image:url(media/card-world.jpg)" role="img" aria-label="טיולים בעולם"></div><div class="body"><h3>טיולים בעולם</h3><p>תכנון מלא: טיסות פנים, מלונות, העברות ומסלול יומי לכל יעד.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
-        <div class="service"><div class="top"></div><div class="body"><h3>חופשות סקי</h3><p>מלונות ליד המסלולים באלפים, ספא, גורמה, וציוד לפי הצורך.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
-        <div class="service"><div class="top"></div><div class="body"><h3>טיסות במחלקת עסקים</h3><p>טיסות במחלקת עסקים ומחלקה ראשונה ליעדים באירופה, באסיה ובארה"ב.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
-        <div class="service"><div class="top"></div><div class="body"><h3>שווקי חג וחופשות קצרות</h3><p>חופשה של ארבעה ימים לאתונה, לבאקו או לשווקי חג המולד באירופה.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
-        <div class="service"><div class="top"></div><div class="body"><h3>אירועי ספורט בחו"ל</h3><p>כרטיס למשחק, טיסה ומלון, בדיוק כמו שתרצו.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
+        <div class="service"><div class="top"><span class="top-label">נופש משפחתי</span></div><div class="body"><h3>נופש משפחתי</h3><p>חבילות הכול כלול, מלונות עם פארק מים לילדים, וטיסה כלולה.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
+        <div class="service"><div class="top"><span class="top-label">טיולים בעולם</span></div><div class="body"><h3>טיולים בעולם</h3><p>תכנון מלא: טיסות פנים, מלונות, העברות ומסלול יומי לכל יעד.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
+        <div class="service"><div class="top"><span class="top-label">חופשות סקי</span></div><div class="body"><h3>חופשות סקי</h3><p>מלונות ליד המסלולים באלפים, ספא, גורמה, וציוד לפי הצורך.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
+        <div class="service"><div class="top"><span class="top-label">טיסות במחלקת עסקים</span></div><div class="body"><h3>טיסות במחלקת עסקים</h3><p>טיסות במחלקת עסקים ומחלקה ראשונה ליעדים באירופה, באסיה ובארה"ב.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
+        <div class="service"><div class="top"><span class="top-label">שווקי חג וחופשות</span></div><div class="body"><h3>שווקי חג וחופשות קצרות</h3><p>חופשה של ארבעה ימים לאתונה, לבאקו או לשווקי חג המולד באירופה.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
+        <div class="service"><div class="top"><span class="top-label">אירועי ספורט בחו"ל</span></div><div class="body"><h3>אירועי ספורט בחו"ל</h3><p>כרטיס למשחק, טיסה ומלון, בדיוק כמו שתרצו.</p><a href="#plan">לבקשת הצעה ←</a></div></div>
       </div>
     </div>
   </section>
