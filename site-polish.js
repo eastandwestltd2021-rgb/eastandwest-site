@@ -2,8 +2,21 @@
 // Cards get a refined surface, a light sheen across the banner on hover, and a gentle 3D tilt that follows the pointer.
 // They also rise into view once with GSAP ScrollTrigger. Motion is skipped for reduced-motion visitors and
 // on touch screens, where tilt does not apply.
+// Ticket and plane pattern as its own layer, so it shows on every page including the home page.
 (function () {
-  var SEL = '.service, .card, .value-card, .region, .feature, .step, .booking-card, .cta';
+  function addPattern() {
+    var p = document.createElement('div');
+    p.className = 'bg-pattern';
+    p.setAttribute('aria-hidden', 'true');
+    p.style.cssText = 'position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.1;background-size:240px 240px;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'240\' height=\'240\' viewBox=\'0 0 240 240\'%3E%3Cg fill=\'none\' stroke=\'%231D9DBC\' stroke-width=\'3\' stroke-linejoin=\'round\' stroke-linecap=\'round\'%3E%3Cpath d=\'M26 52 H150 V72 A10 10 0 0 0 150 92 V112 H26 V92 A10 10 0 0 0 26 72 Z\'/%3E%3Cpath d=\'M112 52 V112\' stroke-dasharray=\'4 8\'/%3E%3Cpath d=\'M160 150 L200 138 L188 128 L182 110 L176 116 L162 110 L154 120 L166 126 L156 134 Z\'/%3E%3C/g%3E%3C/svg%3E");';
+    document.body.appendChild(p);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addPattern);
+  else addPattern();
+})();
+
+(function () {
+  var SEL ='.service, .card, .value-card, .region, .feature, .step, .booking-card, .cta';
 
   var css = [
     SEL.split(',').map(function (s) { return s.trim() + '{position:relative;overflow:hidden;transform-style:preserve-3d;'; }).join('\n') + '}',
