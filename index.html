@@ -180,6 +180,16 @@
   .seg label { margin: 0; text-align: center; padding: 12px; border-radius: 12px; border: 1.5px solid #E2EAF2; background: #fff; cursor: pointer; font-weight: 800 !important; color: #0B2545 !important; transition: all .2s; }
   .seg input:checked + label { background: #1D9DBC; border-color: #1D9DBC; color: #fff !important; }
   .seg input:focus-visible + label { box-shadow: 0 0 0 4px rgba(29,157,188,.25); }
+  .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+  .hero .lead { margin-inline: auto; }
+  .hero .wrap > div > div { justify-content: center; }
+  .booking-wrap { padding: 20px 22px 90px; }
+  .booking-card { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: 30px; overflow: hidden; border: 1px solid #E8E0D2; box-shadow: 0 30px 70px -36px rgba(11,37,69,.45); }
+  .booking-media video { width: 100%; height: 100%; min-height: 460px; object-fit: cover; display: block; }
+  .booking-card .card-form { background: #fff !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 44px 42px; }
+  .booking-card .card-form h2 { font-size: 30px; font-weight: 900; }
+  .booking-card .card-form > p { font-size: 16px; }
+  @media (max-width: 860px) { .booking-card { grid-template-columns: 1fr; } .booking-media { display: none; } .booking-card .card-form { padding: 30px 22px; } }
   .hero-static-logo { display: block; width: 260px; height: 260px; object-fit: contain; margin: 0 auto; }
   .values { padding: 72px 0; }
   .value-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
@@ -233,8 +243,16 @@
         </div>
       </div>
 
-      <div class="card-form" id="plan">
-        <h2>תכננו לי את החופשה</h2>
+    </div>
+  </div>
+
+  <section class="booking-wrap" id="plan" aria-labelledby="plan-title">
+    <div class="booking-card">
+      <div class="booking-media" aria-hidden="true">
+        <video src="media/thailand-3.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="card-form">
+        <h2 id="plan-title">תכננו לי את החופשה</h2>
         <p>השאירו פרטים ונחזור אליכם עם הצעה מותאמת.</p>
         <form id="lead">
           <label>שם מלא<input name="name" required autocomplete="name"></label>
@@ -255,7 +273,7 @@
         </form>
       </div>
     </div>
-  </div>
+  </section>
 
   <section class="values" aria-labelledby="values-title">
     <div class="wrap">
@@ -416,7 +434,7 @@
     <img src="logo.webp" alt="East and West">
     <p>© 2026 East & West. כל הזכויות שמורות.</p>
     <p>מחירים והצעות מוצגים לפי תאריך ויעד, וכפופים לאישור בזמן ההזמנה.</p>
-    <p><a href="destinations/" style="color:#fff">יעדים בתאילנד</a></p>
+    <p><a href="destinations/" style="color:#fff">יעדים בתאילנד ובאירופה</a> · <a href="destinations/agents.html" style="color:#fff">דרושים: הצטרפו כסוכנים</a></p>
     <p class="social"><a href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener" style="color:#fff">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener" style="color:#fff">Facebook</a></p>
     <p><a href="privacy.html" style="color:#fff">מדיניות פרטיות</a> · <a href="terms.html" style="color:#fff">תנאי שימוש</a> · <a href="accessibility.html" style="color:#fff">הצהרת נגישות</a></p>
   </div>
