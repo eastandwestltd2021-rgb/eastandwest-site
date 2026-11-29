@@ -181,6 +181,9 @@
   .seg label { margin: 0; text-align: center; padding: 12px; border-radius: 12px; border: 1.5px solid #E2EAF2; background: #fff; cursor: pointer; font-weight: 800 !important; color: #0B2545 !important; transition: all .2s; }
   .seg input:checked + label { background: #1D9DBC; border-color: #1D9DBC; color: #fff !important; }
   .seg input:focus-visible + label { box-shadow: 0 0 0 4px rgba(29,157,188,.25); }
+  .logo-hero { width: 300px; height: 300px; margin: 0 auto; position: relative; }
+  .logo-hero canvas { width: 100% !important; height: 100% !important; display: block; }
+  .logo-hero .hero-static-logo { width: 100%; height: 100%; object-fit: contain; }
   .hero .wrap { grid-template-columns: 1fr; text-align: center; }
   .hero .lead { margin-inline: auto; }
   .hero .wrap > div > div { justify-content: center; }
@@ -231,7 +234,9 @@
 <main id="top">
 
   <div class="hero-stage" aria-hidden="false">
-    <img class="hero-static-logo" src="logo.webp" alt="East and West, est. 2021" width="260" height="260">
+    <div class="logo-hero" id="logo-hero" role="img" aria-label="East and West, est. 2021">
+      <img class="hero-static-logo" src="logo.webp" alt="" width="260" height="260">
+    </div>
 
   </div>
   <div class="hero">
@@ -464,5 +469,6 @@
 </script>
 
 <script type="module" src="bg-three.js"></script>
+<script type="module" src="hero-logo.js"></script>
 </body>
 </html>
