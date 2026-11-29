@@ -24,7 +24,7 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.z = 14;
+  camera.position.z = 17;
 
   var sky = new THREE.Color('#1D9DBC');
   var orange = new THREE.Color('#F08863');
@@ -38,7 +38,7 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
     var pts = [];
     var y0 = rnd(-7, 7);
     for (var j = 0; j <= 6; j++) {
-      pts.push(new THREE.Vector3(-18 + j * 6, y0 + Math.sin(j * 0.9 + i) * rnd(1, 3), rnd(-4, 2)));
+      pts.push(new THREE.Vector3(-30 + j * 10, y0 + Math.sin(j * 0.9 + i) * rnd(1, 3), rnd(-4, 2)));
     }
     var curve = new THREE.CatmullRomCurve3(pts);
     var geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(120));
@@ -58,7 +58,7 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
   var N = 160;
   var pos = new Float32Array(N * 3);
   for (var k = 0; k < N; k++) {
-    pos[k * 3] = rnd(-20, 20);
+    pos[k * 3] = rnd(-28, 28);
     pos[k * 3 + 1] = rnd(-12, 12);
     pos[k * 3 + 2] = rnd(-6, 4);
   }
