@@ -42,11 +42,26 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
 
-  var faceMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, metalness: 0.15, roughness: 0.42 });
-  var rimMat = new THREE.MeshStandardMaterial({ color: 0x0B2545, metalness: 0.65, roughness: 0.28 });
-  var geo = new THREE.CylinderGeometry(1.6, 1.6, 0.16, 96, 1, false);
-  var coin = new THREE.Mesh(geo, [rimMat, faceMat, faceMat]);
-  coin.rotation.x = Math.PI / 2;
+  // Front and back are flat discs, so the logo reads the right way round on both sides.
+  // (Textures on a cylinder's caps came out mirrored.) The navy band is an open cylinder.
+  var faceMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.05, metalness: 0.15, roughness: 0.42 });
+  var backTex = tex.clone();
+  backTex.repeat.x = -1;
+  backTex.offset.x = 1;
+  backTex.needsUpdate = true;
+  var backMat = new THREE.MeshStandardMaterial({ map: backTex, transparent: true, alphaTest: 0.05, metalness: 0.15, roughness: 0.42 });
+  var bandMat = new THREE.MeshStandardMaterial({ color: 0x0B2545, metalness: 0.65, roughness: 0.28, side: THREE.DoubleSide });
+
+  var face = new THREE.Mesh(new THREE.CircleGeometry(1.6, 96), faceMat);
+  face.position.z = 0.081;
+  var back = new THREE.Mesh(new THREE.CircleGeometry(1.6, 96), backMat);
+  back.position.z = -0.081;
+  back.rotation.y = Math.PI;
+  var band = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.16, 96, 1, true), bandMat);
+  band.rotation.x = Math.PI / 2;
+
+  var coin = new THREE.Group();
+  coin.add(face, back, band);
 
   var group = new THREE.Group();
   group.add(coin);
