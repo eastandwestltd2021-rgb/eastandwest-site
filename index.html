@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East & West | סוכנות נסיעות חדשה</title>
+<meta name="description" content="East & West: חבילות נופש, טיולים בארץ ובעולם, תכנון טיול מלא וליווי אישי 24/7.">
+<link rel="canonical" href="https://getflashai.app/">
+<style>
+  :root { --ink:#001F45; --navy:#002A5C; --sky:#00B4FF; --sand:#F4F8FC; --gold:#FF8A2B; --gold2:#FFB27A; --text:#EAF3FF; --muted:#A9C1DC; --line:rgba(255,255,255,.12); }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: radial-gradient(1100px 700px at 80% 10%, #1D3A66 0%, var(--navy) 45%, var(--ink) 100%); color: var(--text); line-height: 1.7; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,20,38,.75); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: .02em; color: #fff; text-decoration: none; }
+  .brand span { color: var(--gold); }
+  nav a { margin-inline-start: 22px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: #fff; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .btn-gold { background: linear-gradient(90deg, var(--gold), var(--gold2)); color: var(--ink); box-shadow: 0 10px 28px -10px rgba(217,164,65,.7); }
+  .btn-line { border: 1.5px solid rgba(255,255,255,.35); color: #fff; }
+  .hero { padding: 110px 0 90px; }
+  .eyebrow { color: var(--gold2); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.08; margin: 14px 0 18px; color: #fff; }
+  h1 em { font-style: normal; color: var(--gold2); }
+  .lead { color: var(--muted); font-size: 19px; max-width: 620px; margin-bottom: 30px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  section { padding: 90px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); color: #fff; margin: 0 0 12px; }
+  .sub { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 20px; padding: 26px; background: rgba(255,255,255,.04); }
+  .card h3 { margin: 0 0 8px; color: #fff; font-size: 20px; }
+  .card p { margin: 0 0 16px; color: var(--muted); }
+  .card a { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  .band { background: var(--sand); color: var(--ink); border-radius: 28px; padding: 56px 40px; }
+  .band h2 { color: var(--ink); }
+  .band p { color: #4A5568; }
+  .steps { counter-reset: s; display: grid; gap: 18px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step b { flex: 0 0 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--gold2); display: grid; place-items: center; font-weight: 800; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact .info p { color: var(--muted); margin: 6px 0; }
+  .contact .info strong { color: #fff; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); padding: 28px 0 40px; font-size: 14px; }
+  .wa { position: fixed; bottom: 22px; left: 22px; z-index: 20; background: #25D366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; box-shadow: 0 12px 30px -8px rgba(37,211,102,.7); font-weight: 800; }
+  .brand img { display: block; height: 52px; width: auto; }
+  .hero-logo { width: 150px; height: auto; display: block; margin-bottom: 18px; }
+  .tagline { color: var(--sky); font-weight: 700; letter-spacing: .18em; margin: 0 0 26px; font-size: 14px; }
+  .eyebrow { color: var(--gold2); }
+  .band { background: var(--sand); }
+  .hero { background: radial-gradient(900px 600px at 85% 15%, rgba(0,180,255,.25), transparent 60%), radial-gradient(800px 500px at 10% 90%, rgba(255,138,43,.18), transparent 60%); }
+  @media (max-width: 780px) { nav { display: none; } .contact { grid-template-columns: 1fr; } .band { padding: 36px 24px; } section { padding: 64px 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="East and West, home"><img src="logo.webp" alt="East and West" width="52" height="52"></a>
+    <nav>
+      <a href="#services">שירותים</a>
+      <a href="#how">איך עובדים</a>
+      <a href="#about">מי אנחנו</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+    <a class="btn btn-gold" href="#contact">בקשו הצעה</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="logo.webp" alt="East and West, est. 2021" width="200" height="200">
+      <div class="eyebrow">East & West travel company · Est. 2021</div>
+      <h1>לא עוד סוכנות נסיעות <em>רגילה</em></h1>
+      <p class="tagline">AND WE WILL DO OUR BEST</p>
+      <p class="lead">חבילות נופש וטיולים בארץ ובעולם, תכנון טיול מלא מהארץ ועד החזרה, וליווי אישי 24/7. אתם בוחרים את היעד, אנחנו דואגים לכל השאר.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#contact">בקשו הצעה אישית</a>
+        <a class="btn btn-line" href="#services">לחבילות ולטיולים</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>מה אנחנו מציעים</h2>
+      <p class="sub">כל חבילה נבנית לפי הצרכים שלכם: משפחה, זוג, חברים או נסיעה עסקית. המחירים משתנים לפי תאריך ויעד, לכן נשלח לכם הצעה מעודכנת.</p>
+      <div class="grid">
+        <div class="card"><h3>נופש משפחתי</h3><p>חבילות הכול כלול, מלונות עם פארק מים ומגלשות לילדים, וטיסה כלולה.</p><a href="#contact">לבקשת הצעה</a></div>
+        <div class="card"><h3>טיולים בעולם</h3><p>תכנון טיול מלא: טיסות, מלונות, סידורים ומסלול, לכל יעד.</p><a href="#contact">לבקשת הצעה</a></div>
+        <div class="card"><h3>חופשות סקי</h3><p>חבילות סקי באלפים, מלונות ליד המסלולים, ספא וגורמה.</p><a href="#contact">לבקשת הצעה</a></div>
+        <div class="card"><h3>טיסות במחלקת עסקים</h3><p>טיסות במחלקת עסקים ומחלקה ראשונה, לאירופה, המזרח הרחוק וארה"ב.</p><a href="#contact">לבקשת הצעה</a></div>
+        <div class="card"><h3>שווקי חג ואירועים</h3><p>אתונה לשווקי חג המולד, חופשות קצרות ואירועי ספורט בחו"ל.</p><a href="#contact">לבקשת הצעה</a></div>
+        <div class="card"><h3>תכנון אישי מלא</h3><p>מההתחלה ועד החזרה, עם איש קשר אחד שזמין לכם בכל שלב.</p><a href="#contact">לבקשת הצעה</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="band">
+        <h2>איך זה עובד</h2>
+        <p>שלושה צעדים פשוטים, בלי להתחייב לשום דבר בהתחלה.</p>
+        <div class="steps">
+          <div class="step"><b>1</b><div><strong>ספרו לנו מה אתם רוצים</strong><p>יעד, תאריכים, מספר נוסעים ותקציב משוער.</p></div></div>
+          <div class="step"><b>2</b><div><strong>נבנה לכם הצעה</strong><p>נחזור אליכם עם אפשרויות ומחירים מעודכנים.</p></div></div>
+          <div class="step"><b>3</b><div><strong>אתם נוסעים, ואנחנו מלווים</strong><p>ליווי אישי 24/7 עד שתחזרו הביתה.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>מי אנחנו</h2>
+      <p class="sub">East & West היא סוכנות נסיעות שמאמינה שטיול טוב מתחיל בהקשבה. אנחנו לא מוכרים חבילה אחת לכולם, אלא בונים לכל לקוח את הנסיעה שמתאימה לו.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>בואו נתכנן את הטיול הבא</h2>
+        <p class="sub">שלחו לנו הודעה בוואטסאפ או התקשרו, ונחזור אליכם בהקדם.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://wa.me/972555635730">שלחו הודעה בוואטסאפ</a>
+          <a class="btn btn-line" href="tel:+972555635730">התקשרו עכשיו</a>
+        </div>
+      </div>
+      <div class="info">
+        <p><strong>טלפון:</strong> <span dir="ltr">+972 55-563-5730</span></p>
+        <p><strong>וואטסאפ:</strong> <span dir="ltr">+972 55-563-5730</span></p>
+        <p><strong>כתובת:</strong> הירקון 1, תל אביב-יפו</p>
+        <p><strong>שעות פעילות:</strong> 08:00–18:00</p>
+        <p><strong>אימייל:</strong> <span dir="ltr">eastandwestltd2021@gmail.com</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 East & West. כל הזכויות שמורות.</p>
+    <p>מחירים והצעות מוצגים לפי תאריך ויעד, וכפופים לאישור בזמן ההזמנה.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/972555635730" aria-label="וואטסאפ">WA</a>
+
+</body>
+</html>
