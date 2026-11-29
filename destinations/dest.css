@@ -59,7 +59,8 @@ p { color: var(--muted); margin: 0 0 14px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq details p { margin: 10px 0 0; }
 
-.region-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.region-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.region { flex: 0 1 calc((100% - 44px) / 3); }
 .region { display: flex; flex-direction: column; text-decoration: none; background: #fff; border: 1px solid #E8E0D2; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(11,37,69,.25); transition: transform .25s; }
 .region:hover { transform: translateY(-4px); }
 .region .top { height: 130px; display: flex; align-items: flex-end; padding: 18px 22px; color: #fff; font-weight: 900; font-size: 28px; }
@@ -76,9 +77,11 @@ footer a { color: #fff; }
 @media (max-width: 960px) {
   .dest-hero .wrap { grid-template-columns: 1fr; }
   .card-grid, .region-grid { grid-template-columns: repeat(2, 1fr); }
+  .region { flex-basis: calc((100% - 22px) / 2); }
   nav { display: none; }
 }
 @media (max-width: 560px) {
   .card-grid, .region-grid { grid-template-columns: 1fr; }
+  .region { flex-basis: 100%; }
   .cta { padding: 40px 22px; }
 }
