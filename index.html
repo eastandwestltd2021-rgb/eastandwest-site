@@ -180,6 +180,16 @@
   .seg label { margin: 0; text-align: center; padding: 12px; border-radius: 12px; border: 1.5px solid #E2EAF2; background: #fff; cursor: pointer; font-weight: 800 !important; color: #0B2545 !important; transition: all .2s; }
   .seg input:checked + label { background: #1D9DBC; border-color: #1D9DBC; color: #fff !important; }
   .seg input:focus-visible + label { box-shadow: 0 0 0 4px rgba(29,157,188,.25); }
+  .hero-static-logo { display: block; width: 260px; height: 260px; object-fit: contain; margin: 0 auto; }
+  .values { padding: 72px 0; }
+  .value-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .value-card { background: #fff; border: 1.5px solid #1D9DBC; border-radius: 22px; padding: 26px 20px; text-align: right; transition: transform .25s, box-shadow .25s; }
+  .value-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(11,37,69,.35); }
+  .value-card svg { width: 44px; height: 44px; fill: none; stroke: #1D9DBC; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 18px; }
+  .value-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: #0B2545; font-family: 'Heebo', system-ui, Arial, sans-serif; }
+  .value-card p { margin: 0; font-size: 15px; color: #3A4A60; line-height: 1.6; }
+  @media (max-width: 1000px) { .value-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .value-grid { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .bg-video { display: none; } }
   @media (prefers-reduced-motion: reduce) { .bg-video { display: none; } }
 </style>
@@ -207,9 +217,8 @@
 <main id="top">
 
   <div class="hero-stage" aria-hidden="false">
-    <div class="logo3d" id="logo3d" role="img" aria-label="East and West, est. 2021">
-      <img class="logo3d-fallback" src="logo.webp" alt="" width="420" height="420">
-    </div>
+    <img class="hero-static-logo" src="logo.webp" alt="East and West, est. 2021" width="260" height="260">
+
   </div>
   <div class="hero">
     <div class="wrap">
@@ -246,6 +255,42 @@
       </div>
     </div>
   </div>
+
+  <section class="values" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">היתרונות שלנו</span>
+        <h2 id="values-title">למה לתכנן איתנו</h2>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 20h36M13 29h8"/></svg>
+          <h3>תשלום נוח</h3>
+          <p>אפשרויות תשלום גמישות, לפי ההצעה שתקבלו.</p>
+        </div>
+        <div class="value-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38V14M8 30h32v8M40 30v-6a6 6 0 0 0-6-6H22v12"/><circle cx="14" cy="22" r="3"/></svg>
+          <h3>לינה נבחרת</h3>
+          <p>מלונות ופתרונות לינה שנבחרו לפי הטיול שלכם.</p>
+        </div>
+        <div class="value-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s-14-12-14-22a14 14 0 0 1 28 0c0 10-14 22-14 22z"/><circle cx="24" cy="22" r="5"/></svg>
+          <h3>טיולים ואטרקציות</h3>
+          <p>תיאום ותכנון טיולים שמתאימים לקצב ולתחומי העניין שלכם.</p>
+        </div>
+        <div class="value-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/></svg>
+          <h3>זמינות מלאה</h3>
+          <p>ליווי זמין לאורך כל הדרך, לפני הנסיעה ובמהלכה.</p>
+        </div>
+        <div class="value-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="7"/><path d="M10 40c2-8 8-12 14-12s12 4 14 12"/></svg>
+          <h3>איש קשר אחד</h3>
+          <p>אדם אחד שמלווה אתכם מההצעה הראשונה ועד החזרה.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="story">
     <div class="wrap story">
@@ -395,84 +440,5 @@
   });
 </script>
 
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-</script>
-<script type="module">
-// 3D logo: the logo floats and tilts toward the pointer. Falls back to the flat image if WebGL is unavailable.
-import * as THREE from 'three';
-
-const host = document.getElementById('logo3d');
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function hasWebGL() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
-}
-
-if (host && hasWebGL()) {
-  try {
-    const size = () => host.getBoundingClientRect().width || 260;
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(size(), size());
-    host.appendChild(renderer.domElement);
-    const fallback = host.querySelector('.logo3d-fallback');
-    if (fallback) fallback.style.display = 'none';
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
-    camera.position.z = 5.2;
-
-    const tex = new THREE.TextureLoader().load('logo.webp', () => render());
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    const aspect = 1; // square logo
-    const plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.6 * aspect, 2.6),
-      new THREE.MeshBasicMaterial({ map: tex, transparent: true })
-    );
-    // Thin depth slab behind the logo so it reads as an object, not a flat sticker.
-    const back = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.6, 2.6),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0 })
-    );
-    back.position.z = -0.04;
-    const group = new THREE.Group();
-    group.add(plane, back);
-
-    scene.add(group);
-
-    const pointer = { x: 0, y: 0 };
-    window.addEventListener('pointermove', (e) => {
-      const r = host.getBoundingClientRect();
-      pointer.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      pointer.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    });
-
-    function render() { renderer.render(scene, camera); }
-
-    function frame(t) {
-      const s = t / 1000;
-      if (!reduce) {
-        group.position.y = Math.sin(s * 1.1) * 0.08;
-      }
-      group.rotation.y += ((pointer.x * 0.35) - group.rotation.y) * 0.08;
-      group.rotation.x += ((pointer.y * -0.25) - group.rotation.x) * 0.08;
-      render();
-      requestAnimationFrame(frame);
-    }
-    window.addEventListener('resize', () => {
-      renderer.setSize(size(), size());
-      render();
-    });
-    render();
-    if (!reduce) requestAnimationFrame(frame);
-  } catch (err) {
-    // Keep the flat logo if anything fails.
-    const fallback = host && host.querySelector('.logo3d-fallback');
-    if (fallback) fallback.style.display = '';
-  }
-}
-</script>
 </body>
 </html>
