@@ -1,8 +1,9 @@
-// East & West: the logo as a real 3D object in the hero.
-// The emblem is a coin with a navy rim and soft studio lighting. It settles in once on load with a light sweep,
-// then only tilts gently toward the pointer. It does not spin or float. Without WebGL or with reduced motion,
-// the flat logo image stays in place.
-import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+// East & West: the logo as a 3D coin in the hero (dark cinematic version).
+// Studio reflections come from RoomEnvironment through PMREM, so the metal rim and the face catch real highlights.
+// The coin settles in once with a light sweep, then tilts gently toward the pointer. No spinning or floating.
+// Without WebGL or with reduced motion, the flat logo image stays in place.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 (function () {
   var host = document.getElementById('logo-hero');
@@ -17,9 +18,11 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   renderer.setClearColor(0x000000, 0);
 
-  var SIZE = function () { return Math.min(host.clientWidth || 300, 320); };
+  var SIZE = function () { return Math.min(host.clientWidth || 320, 360); };
   renderer.setSize(SIZE(), SIZE());
   host.appendChild(renderer.domElement);
 
@@ -27,37 +30,39 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
   if (fallback) fallback.style.display = 'none';
 
   var scene = new THREE.Scene();
+  var pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
   var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.z = 7.2;
 
-  var key = new THREE.DirectionalLight(0xffffff, 2.4);
+  var key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(3, 4, 5);
   scene.add(key);
-  var rim = new THREE.DirectionalLight(0x7fd6ec, 1.4);
-  rim.position.set(-4, -2, -3);
-  scene.add(rim);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  var sky = new THREE.PointLight(0x3FC4E4, 6, 12, 1.6);
+  sky.position.set(-3, -1.5, 3.5);
+  scene.add(sky);
 
   var tex = new THREE.TextureLoader().load('logo.webp', function () { render(); });
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
 
-  // Front and back are flat discs, so the logo reads the right way round on both sides.
-  // (Textures on a cylinder's caps came out mirrored.) The navy band is an open cylinder.
-  var faceMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.05, metalness: 0.15, roughness: 0.42 });
+  // Front and back are flat discs so the logo reads correctly from both sides.
+  // The rim is a polished metal band with a navy tint.
+  var faceMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.05, metalness: 0.35, roughness: 0.32 });
   var backTex = tex.clone();
   backTex.repeat.x = -1;
   backTex.offset.x = 1;
   backTex.needsUpdate = true;
-  var backMat = new THREE.MeshStandardMaterial({ map: backTex, transparent: true, alphaTest: 0.05, metalness: 0.15, roughness: 0.42 });
-  var bandMat = new THREE.MeshStandardMaterial({ color: 0x0B2545, metalness: 0.65, roughness: 0.28, side: THREE.DoubleSide });
+  var backMat = new THREE.MeshStandardMaterial({ map: backTex, transparent: true, alphaTest: 0.05, metalness: 0.35, roughness: 0.32 });
+  var bandMat = new THREE.MeshStandardMaterial({ color: 0x9FB6C8, metalness: 1.0, roughness: 0.18, side: THREE.DoubleSide });
 
-  var face = new THREE.Mesh(new THREE.CircleGeometry(1.6, 96), faceMat);
+  var face = new THREE.Mesh(new THREE.CircleGeometry(1.6, 128), faceMat);
   face.position.z = 0.081;
-  var back = new THREE.Mesh(new THREE.CircleGeometry(1.6, 96), backMat);
+  var back = new THREE.Mesh(new THREE.CircleGeometry(1.6, 128), backMat);
   back.position.z = -0.081;
   back.rotation.y = Math.PI;
-  var band = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.16, 96, 1, true), bandMat);
+  var band = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.16, 128, 1, true), bandMat);
   band.rotation.x = Math.PI / 2;
 
   var coin = new THREE.Group();
@@ -71,7 +76,7 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
   var tilt = { x: 0, y: 0 };
   var intro = reduce ? 1 : 0;
   var introStart = performance.now();
-  var INTRO_MS = 1300;
+  var INTRO_MS = 1500;
   var needsFrame = true;
 
   function render() { renderer.render(scene, camera); }
