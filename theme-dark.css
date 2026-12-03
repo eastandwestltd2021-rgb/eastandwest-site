@@ -69,4 +69,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky) !important;
 footer { background: #050507 !important; border-top: 1px solid var(--line); }
 footer a { color: var(--paper) !important; }
 
-.logo-hero { filter: drop-shadow(0 30px 60px rgba(63,196,228,.18)); }
+.logo-hero { filter: none; }
+canvas.bg-three { opacity: .3 !important; }
+.service .top::before, .region .top::before { display: none; }
+.service:hover, .card:hover, .region:hover { transform: none; }

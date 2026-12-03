@@ -39,7 +39,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   var key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(3, 4, 5);
   scene.add(key);
-  var sky = new THREE.PointLight(0x3FC4E4, 6, 12, 1.6);
+  var sky = new THREE.PointLight(0xffffff, 1.2, 12, 1.6);
   sky.position.set(-3, -1.5, 3.5);
   scene.add(sky);
 
