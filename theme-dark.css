@@ -1,0 +1,72 @@
+/* East & West: dark cinematic theme (branch dark-3d). Loaded last so it overrides the light styles on every page.
+   To go back to the light theme, remove the theme-dark.css link from the pages. */
+
+:root {
+  --ink: #08080A;
+  --ink2: #0E1116;
+  --paper: #EEF3F7;
+  --mute: #A7B3C2;
+  --sky: #3FC4E4;
+  --amber: #F08863;
+  --line: rgba(255,255,255,.09);
+}
+
+html, body { background: var(--ink) !important; color: var(--paper) !important; }
+body::before { opacity: 0 !important; }
+.bg-pattern { opacity: .05 !important; }
+.bg-video { display: none !important; }
+.bg-overlay { background: linear-gradient(180deg, rgba(8,8,10,.55), rgba(8,8,10,.88) 60%, rgba(8,8,10,.97)) !important; }
+
+header { background: rgba(8,8,10,.72) !important; backdrop-filter: blur(14px) !important; box-shadow: none !important; }
+header nav a, header a:not(.btn) { color: var(--paper) !important; }
+header nav a:hover { color: var(--amber) !important; }
+
+h1, h2, h3, h4, summary, .faq summary, .card h3, .service h3, .step h3, .feature h3, .value-card h3, .region .body h3 { color: #FFFFFF !important; }
+h1 em { color: var(--amber) !important; }
+p, li, .lead, .head p, .privacy, .crumbs, .info p, .card p, .feature p, .service p, .step p, .region .body p, .value-card p, .faq p, .story-copy p { color: var(--mute) !important; }
+.info strong, .story-list li strong { color: #FFFFFF !important; }
+.eyebrow, .dest-hero .eyebrow { color: var(--amber) !important; }
+.crumbs a { color: var(--sky) !important; }
+
+.feature, .service, .step, .card, .value-card, .region, .faq details, .card-form, .booking-card, .list li, .seg label {
+  background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02)) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--paper) !important;
+}
+.service .body, .region .body { background: transparent !important; }
+.feature .ico { background: rgba(63,196,228,.12) !important; color: var(--sky) !important; }
+.service a, .card a, .service .body a, .region .go, .region .body .go { color: var(--sky) !important; }
+.service:hover, .card:hover, .region:hover, .value-card:hover, .feature:hover, .step:hover { border-color: rgba(63,196,228,.38) !important; }
+
+.card-form h2 { color: #FFFFFF !important; }
+form label, .field-title { color: #FFFFFF !important; }
+input, select, textarea { background: #0C0F14 !important; border-color: rgba(255,255,255,.14) !important; color: #FFFFFF !important; }
+input::placeholder, textarea::placeholder { color: #6E7A8A !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--sky) !important; box-shadow: 0 0 0 4px rgba(63,196,228,.18) !important; }
+.seg input:checked + label { background: var(--sky) !important; border-color: var(--sky) !important; color: #06121A !important; }
+
+.btn-outline { border-color: rgba(63,196,228,.6) !important; color: var(--sky) !important; background: transparent !important; }
+.btn-sky { background: var(--sky) !important; color: #06121A !important; }
+.btn-sky:hover { background: #5AD2EC !important; }
+.btn-orange { background: var(--amber) !important; color: #140A05 !important; }
+
+.values, #story, #why, #services, #how, #faq, #contact, .soft { background: transparent !important; }
+.story-media video { box-shadow: 0 30px 80px -30px rgba(0,0,0,.8) !important; }
+.service .top::before, .service .top::after { opacity: .6; }
+
+.cta, .cta.dark {
+  background: radial-gradient(900px 300px at 50% 0%, rgba(63,196,228,.18), transparent 60%), linear-gradient(120deg, #0F2A3F, #08080A) !important;
+  border: 1px solid var(--line) !important;
+}
+.cta h2 { color: #FFFFFF !important; }
+.cta p { color: var(--mute) !important; }
+
+.hero-panel { border: 1px solid var(--line) !important; box-shadow: 0 40px 90px -40px rgba(0,0,0,.9); }
+
+.step b, .card .num { background: var(--sky) !important; color: #06121A !important; }
+.faq details[open] summary { color: var(--amber) !important; }
+
+footer { background: #050507 !important; border-top: 1px solid var(--line); }
+footer a { color: var(--paper) !important; }
+
+.logo-hero { filter: drop-shadow(0 30px 60px rgba(63,196,228,.18)); }
