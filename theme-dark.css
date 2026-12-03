@@ -73,3 +73,22 @@ footer a { color: var(--paper) !important; }
 canvas.bg-three { opacity: .3 !important; }
 .service .top::before, .region .top::before { display: none; }
 .service:hover, .card:hover, .region:hover { transform: none; }
+
+/* Cinematic hero (branch cinematic-hero): full-screen film, serif display type, gold accent. */
+.cine { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: #08080A; }
+.cine-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cine-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,10,.94) 0%, rgba(8,8,10,.6) 45%, rgba(8,8,10,.2) 100%), linear-gradient(180deg, rgba(8,8,10,.35), rgba(8,8,10,.92)); }
+.cine-inner { position: relative; z-index: 2; width: 100%; padding-top: 120px; padding-bottom: 110px; }
+.cine-meta { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .2em; color: rgba(255,255,255,.55); margin-bottom: 28px; direction: ltr; text-align: right; }
+.cine-num { color: #C9A35A; }
+.cine-logo { width: 170px; height: 170px; margin: 0 0 22px; }
+.cine-logo canvas { width: 100% !important; height: 100% !important; display: block; }
+.cine-logo .hero-static-logo { width: 100%; height: 100%; object-fit: contain; }
+.cine-title { font-family: 'Frank Ruhl Libre', 'Heebo', serif; font-weight: 300; font-size: clamp(50px, 8vw, 118px); line-height: 1.02; color: #F3EEE6; margin: 0 0 22px; max-width: 12ch; }
+.cine-title span { color: #C9A35A; font-weight: 500; }
+.cine-lead { font-size: 19px; color: rgba(243,238,230,.78); max-width: 520px; margin: 0 0 36px; line-height: 1.75; }
+.cine-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-gold { background: #C9A35A; color: #14100A; }
+.btn-gold:hover { background: #D9B673 !important; }
+.btn-ghost { border: 1px solid rgba(243,238,230,.4); color: #F3EEE6; background: transparent; }
+.btn-ghost:hover { border-color: #C9A35A; color: #C9A35A; }

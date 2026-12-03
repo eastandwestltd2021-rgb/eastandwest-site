@@ -209,6 +209,8 @@
   @media (max-width: 760px) { .bg-video { display: none; } }
   @media (prefers-reduced-motion: reduce) { .bg-video { display: none; } }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500<link rel="stylesheet" href="theme-dark.css">family=IBM+Plex+Mono:wght@400<link rel="stylesheet" href="theme-dark.css">display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -238,26 +240,24 @@
 
 <main id="top">
 
-  <div class="hero-stage" aria-hidden="false">
-    <div class="logo-hero" id="logo-hero" role="img" aria-label="East and West, est. 2021">
-      <img class="hero-static-logo" src="logo.webp" alt="" width="260" height="260">
-    </div>
-
-  </div>
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">East & West · Est. 2021</span>
-        <h1>טיול שמתוכנן <em>בשבילכם</em>, מההתחלה ועד החזרה</h1>
-        <p class="lead">חבילות נופש וטיולים בארץ ובעולם, טיסות, מלונות והעברות, וליווי אישי 24/7. ספרו לנו מה אתם רוצים, ואנחנו נבנה את כל החופשה.</p>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <a class="btn btn-sky" href="#plan">בקשו הצעה אישית</a>
-          <a class="btn btn-outline" href="https://wa.me/972555635730">שלחו הודעה בוואטסאפ</a>
-        </div>
+  <section class="cine" id="top" aria-label="East and West">
+    <video class="cine-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="logo.webp">
+      <source src="media/thailand-2.mp4" type="video/mp4">
+    </video>
+    <div class="cine-shade" aria-hidden="true"></div>
+    <div class="cine-inner wrap">
+      <div class="cine-meta"><span class="cine-num">01</span> / 11 · EAST &amp; WEST · EST. 2021</div>
+      <div class="cine-logo" id="logo-hero" role="img" aria-label="East and West, est. 2021">
+        <img class="hero-static-logo" src="logo.webp" alt="" width="170" height="170">
       </div>
-
+      <h1 class="cine-title">טיול שמתוכנן<br><span>בשבילכם.</span></h1>
+      <p class="cine-lead">חבילות נופש וטיולים בארץ ובעולם, טיסות, מלונות והעברות, וליווי אישי 24/7. ספרו לנו מה אתם רוצים, ואנחנו נבנה את כל החופשה.</p>
+      <div class="cine-cta">
+        <a class="btn btn-gold" href="#plan">בקשו הצעה אישית</a>
+        <a class="btn btn-ghost" href="https://wa.me/972555635730">שלחו הודעה בוואטסאפ</a>
+      </div>
     </div>
-  </div>
+  </section>
 
   <section class="booking-wrap" id="plan" aria-labelledby="plan-title">
     <div class="booking-card">
