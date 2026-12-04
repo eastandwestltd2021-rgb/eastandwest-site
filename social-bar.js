@@ -1,22 +1,23 @@
 /* East & West: social and contact icons placed in the header row, beside the quote button.
-   Brand-coloured round icons, one uniform size, one line. Each link has an aria-label.
-   Facebook, Instagram, TikTok, WhatsApp, phone and email. */
+   Brand-coloured round icons, one uniform size, one line. Visible on desktop and mobile.
+   Each link has an aria-label. Facebook, Instagram, TikTok, WhatsApp, phone and email. */
 (function () {
   if (document.querySelector('.sb-inline')) return;
 
   var css = [
-    '.sb-inline{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;}',
-    '.sb-inline a{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:0 0 40px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 16px -8px rgba(0,0,0,.6);}',
+    '.sb-inline{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;flex:0 0 auto;}',
+    '.sb-inline a{width:40px!important;height:40px!important;border-radius:50%;display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none;flex:0 0 40px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 16px -8px rgba(0,0,0,.6);padding:0!important;min-height:0!important;}',
     '.sb-inline a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(0,0,0,.7);}',
-    '.sb-inline svg{width:20px;height:20px;fill:#fff;}',
-    '.sb-inline .sb-fb{background:#1877F2;}',
-    '.sb-inline .sb-ig{background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#8134AF);}',
-    '.sb-inline .sb-tt{background:#010101;box-shadow:0 0 0 1px #25F4EE inset,0 0 0 2px #FE2C55 inset,0 6px 16px -8px rgba(0,0,0,.6);}',
-    '.sb-inline .sb-wa{background:#25D366;}',
-    '.sb-inline .sb-ph{background:#087E8B;}',
-    '.sb-inline .sb-ml{background:#FFC19B;}',
+    '.sb-inline svg{display:block;width:22px!important;height:22px!important;fill:#fff;flex:0 0 22px;}',
+    '.sb-inline .sb-fb{background:#1877F2!important;}',
+    '.sb-inline .sb-ig{background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#8134AF)!important;}',
+    '.sb-inline .sb-tt{background:#010101!important;}',
+    '.sb-inline .sb-wa{background:#25D366!important;}',
+    '.sb-inline .sb-ph{background:#087E8B!important;}',
+    '.sb-inline .sb-ml{background:#FFC19B!important;}',
     '.sb-inline .sb-ml svg{fill:#071E35;}',
-    '@media (max-width:1100px){.sb-inline{display:none;}}'
+    '@media (max-width:1100px){.sb-inline{gap:6px;}.sb-inline a{width:34px!important;height:34px!important;flex-basis:34px;}.sb-inline svg{width:18px!important;height:18px!important;flex-basis:18px;}}',
+    '@media (max-width:760px){.sb-inline .sb-ml{display:none;}}'
   ].join('');
 
   var I = {
