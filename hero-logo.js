@@ -45,10 +45,12 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
   // Front and back are flat discs, so the logo reads the right way round on both sides.
   // (Textures on a cylinder's caps came out mirrored.) The navy band is an open cylinder.
   var faceMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.05, metalness: 0.15, roughness: 0.42 });
-  var backTex = tex.clone();
+  // Load the back texture from the file as well, instead of cloning a texture that may not have its image yet.
+  var backTex = new THREE.TextureLoader().load('logo.webp', function () { render(); });
+  backTex.colorSpace = THREE.SRGBColorSpace;
+  backTex.anisotropy = 4;
   backTex.repeat.x = -1;
   backTex.offset.x = 1;
-  backTex.needsUpdate = true;
   var backMat = new THREE.MeshStandardMaterial({ map: backTex, transparent: true, alphaTest: 0.05, metalness: 0.15, roughness: 0.42 });
   var bandMat = new THREE.MeshStandardMaterial({ color: 0x0B2545, metalness: 0.65, roughness: 0.28, side: THREE.DoubleSide });
 
