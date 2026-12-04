@@ -6,11 +6,11 @@
 
   var css = [
     '.bg-art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}',
-    '.bg-art .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;}',
+    '.bg-art .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;}',
     '.bg-art .glow.a{width:520px;height:520px;background:#1D9DBC;top:-160px;inset-inline-end:-120px;}',
-    '.bg-art .glow.b{width:460px;height:460px;background:#F08863;bottom:-160px;inset-inline-start:-140px;opacity:.22;}',
-    '.bg-art .fl{position:absolute;fill:none;stroke:#1D9DBC;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;opacity:.16;will-change:transform;}',
-    '@media (max-width:760px){.bg-art .fl{opacity:.12;}}'
+    '.bg-art .glow.b{width:460px;height:460px;background:#F08863;bottom:-160px;inset-inline-start:-140px;opacity:.35;}',
+    '.bg-art .fl{position:absolute;fill:none;stroke:#1D9DBC;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;opacity:.42;will-change:transform;}',
+    '@media (max-width:760px){.bg-art .fl{opacity:.3;}}'
   ].join('');
 
   var TICKET = '<path d="M10 30 H130 V48 A9 9 0 0 0 130 66 V84 H10 V66 A9 9 0 0 0 10 48 Z"/><path d="M92 36 V78" stroke-dasharray="4 7"/><path d="M106 56 H122 M106 64 H118"/>';
