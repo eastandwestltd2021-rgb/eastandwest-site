@@ -261,6 +261,30 @@
     @media (max-width:760px){.hero-v2{min-height:82vh;text-align:center;justify-content:center}.hero-v2::before{background:linear-gradient(0deg,rgba(11,37,69,.95) 0%,rgba(11,37,69,.7) 60%,rgba(11,37,69,.45) 100%)}.hero-v2-inner{padding:90px 0 70px}.hero-sub{margin-inline:auto}.hero-cta{justify-content:center}.hero-btn{width:100%;max-width:340px;text-align:center}}
     @media (prefers-reduced-motion:reduce){.hero-v2-bg{animation:none}}
   </style>
+<style id="ew-floating-hero">
+/* Homepage: floating brand and centered travel hero. */
+body.ew-home>header{background:rgba(7,30,53,.68)!important;backdrop-filter:blur(10px)!important;border-bottom:0!important;margin-bottom:-88px!important;box-shadow:none!important}
+body.ew-home main .hero-floating{position:relative!important;min-height:850px!important;min-height:max(800px,95svh)!important;align-items:center!important;justify-content:center!important;padding:160px 0 145px!important;background:#071e35!important}
+body.ew-home main .hero-floating .hero-v2-inner{display:block!important;text-align:center!important;max-width:1180px!important;padding:0!important;position:relative!important;z-index:2!important}
+body.ew-home main .hero-floating .hero-v2-bg{background-image:url('media/photos/andaman-karsts.jpg')!important;background-position:center 58%!important;background-size:cover!important;inset:0!important;opacity:1!important}
+body.ew-home main .hero-floating .hero-v2-bg::after{background:linear-gradient(180deg,rgba(7,30,53,.52),rgba(7,30,53,.65) 50%,rgba(7,30,53,.38))!important}
+body.ew-home main .hero-floating::after{content:''!important;display:block!important;position:absolute!important;bottom:-1px!important;left:-5%!important;width:110%!important;height:95px!important;background:#fff!important;clip-path:ellipse(58% 100% at 50% 100%);pointer-events:none;z-index:3}
+.hero-brand{display:flex;justify-content:center;align-items:center;gap:22px;color:#fff;letter-spacing:.16em;font:600 clamp(25px,3.2vw,44px)/1.4 Arial,sans-serif;white-space:nowrap;text-shadow:0 3px 24px rgba(0,0,0,.2);animation:ew-brand-float 6s ease-in-out infinite;will-change:transform}
+.hero-brand .brand-rule{width:48px;height:1px;background:#7ee3df;opacity:.8;flex-shrink:0}
+body.ew-home main .hero-floating .hero-kicker{font-size:15px!important;color:#d2ecec!important;letter-spacing:.02em!important;margin:18px 0 0!important;font-weight:500!important}
+body.ew-home main .hero-floating .hero-title{font-size:clamp(42px,4.5vw,64px)!important;max-width:1100px!important;text-align:center!important;margin:30px auto 24px!important;line-height:1.23!important;letter-spacing:-.035em!important;color:#fff!important}
+body.ew-home main .hero-floating .hero-line1{display:block!important;color:#fff!important}
+body.ew-home main .hero-floating .hero-line2{display:block!important;background:none!important;-webkit-text-fill-color:#7ee3df!important;color:#7ee3df!important}
+body.ew-home main .hero-floating .hero-sub{max-width:760px!important;text-align:center!important;margin:0 auto 34px!important;font-size:21px!important;font-weight:400!important;line-height:1.85!important;color:#f1f6fa!important;text-shadow:0 2px 12px #071e3530!important}
+body.ew-home main .hero-floating .hero-cta{justify-content:center!important;align-items:center!important;gap:15px!important}
+body.ew-home main .hero-floating .hero-btn{min-width:235px!important;min-height:56px!important;width:auto!important;max-width:none!important;padding:15px 28px!important;border-radius:10px!important;font-size:17px!important}
+body.ew-home main .hero-floating .hero-btn.primary{background:#ffc19b!important;border-color:#ffc19b!important;color:#071e35!important}
+body.ew-home main .hero-floating .hero-btn.ghost{background:rgba(7,30,53,.2)!important;border:1px solid #ffffff80!important;color:#fff!important}
+.hero-reassurance{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:28px;color:#d2e7ec;font-size:14px;font-weight:400;line-height:1.7}
+@keyframes ew-brand-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:700px){body.ew-home>header{margin-bottom:-76px!important}body.ew-home main .hero-floating{padding:135px 0 115px!important;min-height:max(790px,95svh)!important;align-items:center!important}.hero-brand{font-size:clamp(21px,6vw,29px);gap:12px;letter-spacing:.12em}.hero-brand .brand-rule{width:22px}body.ew-home main .hero-floating .hero-kicker{font-size:14px!important;max-width:100%!important;margin:17px 0 0!important}body.ew-home main .hero-floating .hero-title{font-size:clamp(32px,8vw,40px)!important;margin:27px auto 22px!important;line-height:1.3!important;max-width:100%!important}body.ew-home main .hero-floating .hero-sub{font-size:18px!important;line-height:1.85!important;max-width:440px!important;margin:0 auto 28px!important}.hero-desktop-break{display:none}body.ew-home main .hero-floating .hero-cta{flex-direction:column!important;gap:12px!important}body.ew-home main .hero-floating .hero-btn{width:100%!important;max-width:330px!important;min-width:0!important;font-size:16px!important;padding:13px 18px!important;min-height:52px!important}.hero-reassurance{gap:10px;font-size:13px;margin-top:24px}body.ew-home main .hero-floating::after{height:50px!important}}
+@media(prefers-reduced-motion:reduce){.hero-brand{animation:none!important;will-change:auto!important}}
+</style>
 </head>
 <body>
 <video class="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="logo.webp">
@@ -288,20 +312,15 @@
 
 <main id="top">
 
-  <section class="hero-v2" aria-labelledby="hero-title">
+  <section class="hero-v2 hero-floating" aria-labelledby="hero-title">
     <div class="hero-v2-bg" aria-hidden="true"></div>
     <div class="wrap hero-v2-inner">
-      <img class="hero-logo-main" src="logo.webp" alt="East and West">
-      <span class="eyebrow hero-eyebrow">מזרח ומערב · חופשות בהתאמה אישית</span>
-      <h1 id="hero-title" class="hero-title">
-        <span class="hero-line1">החופשה הבאה שלכם</span>
-        <span class="hero-line2">מתחילה כאן</span>
-      </h1>
-      <p class="hero-sub">מזרח ומערב — חופשות בהתאמה אישית, מההתחלה ועד החזרה.</p>
-      <div class="hero-cta">
-        <a class="hero-btn primary" href="#plan">בואו נתכנן חופשה</a>
-        <a class="hero-btn ghost" href="destinations/">לגלות יעדים</a>
-      </div>
+      <div class="hero-brand" dir="ltr" aria-label="East and West"><span class="brand-rule" aria-hidden="true"></span><span>EAST AND WEST</span><span class="brand-rule" aria-hidden="true"></span></div>
+      <p class="hero-kicker">מזרח ומערב · חופשות בהתאמה אישית</p>
+      <h1 id="hero-title" class="hero-title"><span class="hero-line1">החופשה שחלמתם עליה.</span><span class="hero-line2">הראש השקט שמגיע לכם.</span></h1>
+      <p class="hero-sub">מהמלון הנכון ועד החוויה הבאה — אנחנו מתכננים איתכם כל פרט,<br class="hero-desktop-break"> כדי שלכם יישאר רק ליהנות.</p>
+      <div class="hero-cta"><a class="hero-btn primary" href="#plan">בואו נגשים את החופשה שלכם</a><a class="hero-btn ghost" href="destinations/">לגלות את היעדים שלנו</a></div>
+      <div class="hero-reassurance"><span>תכנון אישי</span><span aria-hidden="true">·</span><span>מלונות וחוויות</span><span aria-hidden="true">·</span><span>ליווי לאורך הדרך</span></div>
     </div>
   </section>
 
