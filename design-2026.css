@@ -115,9 +115,28 @@ nav a:hover { color: var(--terracotta); }
 footer { background: var(--ink) !important; color: #B9C7DA !important; }
 footer a { color: #fff; }
 
+/* Quiet background: no ticket pattern behind the content */
+body::before, .bg-pattern { display: none !important; }
+
+/* Destination hero panels: one ink gradient instead of the bright multicolor set */
+.hero-panel[class*="p-"] {
+  background: linear-gradient(140deg, #0A1F3D 0%, #13315C 62%, #1D4E6E 100%) !important;
+}
+.hero-panel::before, .hero-panel::after { opacity: .5; }
+.dest-hero .wrap { gap: 64px; }
+.dest-hero .lead { font-size: 21px; }
+.region { transition: transform .3s, box-shadow .3s; }
+.region:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+.region .top { background: var(--ink) !important; color: #fff; }
+.card.hotel { display: flex; flex-direction: column; }
+.card.hotel .btn, .card.hotel > a { margin-top: auto; align-self: flex-start; }
+
 /* Mobile */
 @media (max-width: 960px) {
   h1 { font-size: 42px; }
+  header .wrap { gap: 10px; }
+  header .btn-sky { padding: 10px 16px; font-size: 14px; }
+  .hero .wrap, .dest-hero .wrap { gap: 36px; }
   .section { padding: 72px 0; }
   .cta { padding: 44px 26px; }
 }
