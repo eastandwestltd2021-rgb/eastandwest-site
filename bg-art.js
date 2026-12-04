@@ -5,7 +5,9 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var css = [
-    '.bg-art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}',
+    '.bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}',
+    'main :is(h1,h2,h3,h4,p,li,a,label,span,summary,button,img,.btn){position:relative;z-index:1;}',
+    'header,footer{position:relative;z-index:2;}',
     '.bg-art .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;}',
     '.bg-art .glow.a{width:520px;height:520px;background:#1D9DBC;top:-160px;inset-inline-end:-120px;}',
     '.bg-art .glow.b{width:460px;height:460px;background:#F08863;bottom:-160px;inset-inline-start:-140px;opacity:.35;}',
