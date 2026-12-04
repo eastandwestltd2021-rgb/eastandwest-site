@@ -178,7 +178,7 @@
   .privacy { color: #5B6B82 !important; }
   form label { font-weight: 700 !important; font-size: 15px !important; color: #0B2545 !important; }
   .field-title { font-weight: 700; font-size: 15px; color: #0B2545; margin: 4px 0 8px; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; margin: 0; }
   .seg label { margin: 0; text-align: center; padding: 12px; border-radius: 12px; border: 1.5px solid #E2EAF2; background: #fff; cursor: pointer; font-weight: 800 !important; color: #0B2545 !important; transition: all .2s; }
   .seg input:checked + label { background: #1D9DBC; border-color: #1D9DBC; color: #fff !important; }
@@ -208,6 +208,13 @@
   @media (max-width: 560px) { .value-grid { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .bg-video { display: none; } }
   @media (prefers-reduced-motion: reduce) { .bg-video { display: none; } }
+  .trust { padding: 28px 0 8px; }
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .trust-item { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid #E2EAF2; border-radius: 18px; padding: 22px; box-shadow: 0 16px 36px -26px rgba(11,37,69,.35); }
+  .trust-num { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 16px; background: #13789A; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 20px; }
+  .trust-item p { margin: 0; font-size: 15px; color: #3A4A60; line-height: 1.6; }
+  .trust-item strong { color: #0B2545; }
+  @media (max-width: 860px) { .trust-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -257,6 +264,14 @@
     </div>
   </div>
 
+  <section class="trust" aria-label="למה לבחור בנו">
+    <div class="wrap trust-grid">
+      <div class="trust-item"><span class="trust-num">24</span><p><strong>מענה עד 24 שעות.</strong> כל פנייה נענית בתוך יום עסקים, בוואטסאפ או בטלפון.</p></div>
+      <div class="trust-item"><span class="trust-num">9</span><p><strong>תשלומים ללא ריבית עד 9 תשלומים עבור מלונות.</strong> אפשרות תשלום נוחה שלא קיימת בכל מערכת אחרת.</p></div>
+      <div class="trust-item"><span class="trust-num">1</span><p><strong>יחס אישי מהשיחה הראשונה ועד החזרה.</strong> איש קשר אחד שמכיר את הנסיעה שלכם מההתחלה.</p></div>
+    </div>
+  </section>
+
   <section class="booking-wrap" id="plan" aria-labelledby="plan-title">
     <div class="booking-card">
       <div class="booking-media" aria-hidden="true">
@@ -276,6 +291,7 @@
           <div class="seg" role="radiogroup" aria-label="האם יש טיסה">
             <input type="radio" id="flight-yes" name="flight" value="יש טיסה" checked><label for="flight-yes">יש טיסה</label>
             <input type="radio" id="flight-no" name="flight" value="אין טיסה"><label for="flight-no">אין טיסה</label>
+            <input type="radio" id="flight-there" name="flight" value="כבר בתאילנד"><label for="flight-there">כבר בתאילנד</label>
           </div>
           <label>תאריך יציאה (אם יש)<input name="date" placeholder="למשל: יוני 2027"></label>
           <label>כל פרט נוסף שחשוב לכם שנדע<textarea name="notes" rows="3"></textarea></label>
