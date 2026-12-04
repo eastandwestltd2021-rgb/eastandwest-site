@@ -196,7 +196,9 @@
   .booking-card .card-form h2 { font-size: 30px; font-weight: 900; }
   .booking-card .card-form > p { font-size: 16px; }
   @media (max-width: 860px) { .booking-card { grid-template-columns: 1fr; } .booking-media { display: none; } .booking-card .card-form { padding: 30px 22px; } }
-  .hero-static-logo { display: block; width: 260px; height: 260px; object-fit: contain; margin: 0 auto; }
+  .hero-static-logo { display: block; width: 240px; height: 240px; object-fit: contain; margin: 0 auto; filter: drop-shadow(0 22px 30px rgba(11,37,69,.22)); animation: logoIn 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes logoIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-static-logo { animation: none; } }
   .values { padding: 72px 0; }
   .value-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
   .value-card { background: #fff; border: 1.5px solid #1D9DBC; border-radius: 22px; padding: 26px 20px; text-align: right; transition: transform .25s, box-shadow .25s; }
@@ -459,6 +461,7 @@
 <footer>
   <div class="wrap">
     <img src="logo.webp" alt="East and West">
+<div class="foot-dest" style="line-height:2; font-size:14px;"><strong>יעדים בתאילנד:</strong> <a href="destinations/bangkok.html">בנגקוק</a> · <a href="destinations/phuket.html">פוקט</a> · <a href="destinations/koh-samui.html">קו סמוי</a> · <a href="destinations/krabi.html">קרבי</a> · <a href="destinations/chiang-mai.html">צ'יאנג מאי</a> · <a href="destinations/pattaya.html">פאטאיה</a> · <a href="destinations/hua-hin.html">הואה הין</a> · <a href="destinations/koh-phangan.html">קו פאנגאן</a> · <a href="destinations/khao-lak.html">קאו לאק</a> · <a href="destinations/phi-phi.html">פי פי</a><br><strong>יעדים באירופה:</strong> <a href="destinations/paris.html">פריז</a> · <a href="destinations/rome.html">רומא</a> · <a href="destinations/barcelona.html">ברצלונה</a> · <a href="destinations/london.html">לונדון</a> · <a href="destinations/prague.html">פראג</a></div>
     <p>© 2026 East & West. כל הזכויות שמורות.</p>
     <p>מחירים והצעות מוצגים לפי תאריך ויעד, וכפופים לאישור בזמן ההזמנה.</p>
     <p><a href="destinations/" style="color:#fff">יעדים בתאילנד ובאירופה</a> · <a href="destinations/agents.html" style="color:#fff">דרושים: הצטרפו כסוכנים</a></p>
@@ -488,7 +491,6 @@
 </script>
 
 <script type="module" src="bg-three.js"></script>
-<script type="module" src="hero-logo.js"></script>
 <script src="site-nav.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
