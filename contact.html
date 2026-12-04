@@ -36,27 +36,22 @@
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="lead-banner">
-    <div class="lb-text">
-      <span class="eyebrow">השאירו פרטים</span>
-      <h2>נחזור אליכם תוך 24 שעות</h2>
-      <p>ספרו לנו על הנסיעה שאתם חולמים עליה, ונבנה לכם הצעה מותאמת אישית, עם מלונות, טיסות וליווי לאורך כל הדרך.</p>
-    </div>
+    <h2>תנו לנו לתכנן עבורכם את החופשה</h2>
+    <p>השאירו פרטים ונחזור אליכם עם הצעה מותאמת אישית, תוך 24 שעות.</p>
     <form id="contact-lead" class="lb-form">
       <div class="lb-row">
-        <input name="name" required placeholder="שם מלא" autocomplete="name">
-        <input name="phone" required placeholder="טלפון" autocomplete="tel" dir="ltr">
-        <input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr">
+        <input name="name" required placeholder="שם מלא" autocomplete="name" aria-label="שם מלא">
+        <input name="phone" required placeholder="טלפון" autocomplete="tel" dir="ltr" aria-label="טלפון">
+        <input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr" aria-label="מייל">
       </div>
-      <div class="lb-row">
-        <select name="flight" aria-label="האם יש לכם טיסה?">
-          <option value="">האם יש לכם טיסה?</option>
-          <option>כן, יש כרטיסים</option>
-          <option>לא, עדיין לא</option>
-          <option>צריך גם לסגור טיסה</option>
-        </select>
-      </div>
+      <fieldset class="lb-flight">
+        <legend>האם כבר סגרתם טיסה?</legend>
+        <label><input type="radio" name="flight" value="כן, יש כרטיסים" required> כן, יש כרטיסים</label>
+        <label><input type="radio" name="flight" value="לא, עדיין לא"> לא, עדיין לא</label>
+        <label><input type="radio" name="flight" value="צריך גם לסגור טיסה"> צריך גם לסגור טיסה</label>
+      </fieldset>
       <label class="lb-consent"><input type="checkbox" name="consent" required> מאשר/ת שימוש בפרטים ליצירת קשר בלבד.</label>
-      <button class="btn btn-orange lb-submit" type="submit">שלחו בוואטסאפ</button>
+      <button class="lb-submit" type="submit">שליחה</button>
     </form>
   </div>
   <script>
@@ -72,18 +67,22 @@
     });
   </script>
   <style>
-    .lead-banner{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;background:linear-gradient(135deg,#0B2545 0%,#13315C 55%,#1B6CA8 100%);color:#fff;border-radius:28px;padding:48px 44px;box-shadow:0 26px 60px rgba(11,37,69,.25);margin-bottom:40px}
-    .lb-text h2{color:#fff;font-size:34px;margin:6px 0 12px;line-height:1.2}
-    .lb-text p{color:#e6f0fb;font-size:17px;margin:0}
-    .lb-text .eyebrow{color:#7FE3D2}
-    .lb-form{display:flex;flex-direction:column;gap:14px}
-    .lb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .lb-form input,.lb-form select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#0B2545;font:inherit;font-size:16px}
-    .lb-form select{grid-column:1/-1}
-    .lb-form input:focus,.lb-form select:focus{outline:3px solid #7FE3D2;outline-offset:2px}
-    .lb-consent{font-size:14px;color:#dbe7f5;display:flex;gap:8px;align-items:flex-start}
-    .lb-submit{width:100%;text-align:center;font-size:18px;padding:16px}
-    @media (max-width:860px){.lead-banner{grid-template-columns:1fr;padding:32px 22px}.lb-row{grid-template-columns:1fr}}
+    .lead-banner{background:linear-gradient(120deg,#0B2545 0%,#13315C 45%,#1B6CA8 75%,#2AA8C4 100%);color:#fff;border-radius:28px;padding:48px 44px;margin:0 0 40px;box-shadow:0 26px 60px rgba(11,37,69,.25);text-align:center}
+    .lead-banner h2{color:#fff;font-size:34px;margin:0 0 10px;text-shadow:0 0 18px rgba(127,227,210,.45)}
+    .lead-banner>p{color:#e6f0fb;font-size:18px;margin:0 0 28px}
+    .lb-form{display:flex;flex-direction:column;gap:14px;max-width:880px;margin:0 auto;text-align:right}
+    .lb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .lb-form input[type=text],.lb-form input:not([type]),.lb-form input[type=email]{width:100%;padding:15px 20px;border-radius:999px;border:0;background:#fff;color:#0B2545;font:inherit;font-size:16px;box-sizing:border-box}
+    .lb-form input:focus{outline:3px solid #7FE3D2;outline-offset:2px}
+    .lb-flight{border:0;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+    .lb-flight legend{width:100%;text-align:center;font-weight:900;font-size:20px;margin-bottom:6px;text-shadow:0 0 14px rgba(127,227,210,.5)}
+    .lb-flight label{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:11px 20px;border-radius:999px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px}
+    .lb-flight input{accent-color:#7FE3D2;width:16px;height:16px}
+    .lb-flight label:has(input:checked){background:#7FE3D2;color:#0B2545;border-color:#7FE3D2}
+    .lb-consent{font-size:14px;color:#dbe7f5;display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px}
+    .lb-submit{align-self:center;width:260px;max-width:100%;background:#0B2545;color:#fff;border:0;border-radius:999px;padding:16px 24px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 0 18px rgba(127,227,210,.5)}
+    .lb-submit:hover{background:#13315C}
+    @media (max-width:860px){.lead-banner{padding:32px 20px}.lb-row{grid-template-columns:1fr}.lead-banner h2{font-size:26px}}
   </style>
   <div class="contact-banners">
     <a class="contact-banner wa-banner" href="https://wa.me/972555635730" target="_blank" rel="noopener">
