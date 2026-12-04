@@ -44,7 +44,7 @@ p { color: var(--muted); margin: 0 0 14px; }
 .card { background: #fff; border: 1px solid #E8E0D2; border-radius: 20px; padding: 26px; box-shadow: 0 10px 30px -18px rgba(11,37,69,.25); }
 .card p { margin: 0; font-size: 15px; }
 .card .num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 900; margin-bottom: 14px; }
-.card .tag { display: inline-block; font-size: 13px; font-weight: 800; color: #1D7E9A; background: #E6F6FA; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+.card .tag { display: inline-block; font-size: 13px; font-weight: 800; color: #0B5A70; background: #E6F6FA; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
 
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .list li { background: #fff; border: 1px solid #E8E0D2; border-radius: 14px; padding: 16px 18px; color: var(--muted); }
@@ -85,3 +85,4 @@ footer a { color: #fff; }
   .region { flex-basis: 100%; }
   .cta { padding: 40px 22px; }
 }
+.card h2, .value-card h2, .region .body h2 { font-size: 20px; color: var(--navy); margin: 0 0 8px; font-weight: 900; }
