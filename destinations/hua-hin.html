@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מלונות בהואה הין | טיולים ולינה | East & West</title>
 <meta name="description" content="עיירת נופש ותיקה על המפרץ, קרובה לבנגקוק, עם אווירה שקטה. מדריך לאזורי לינה, סוגי מלונות ומה לעשות בהואה הין, עם הצעה מותאמת מ-East & West.">
@@ -10,71 +12,77 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
-<nav><a href="index.html">יעדים בתאילנד</a><a href="europe.html">יעדים באירופה</a><a href="../services.html">טיולים וחבילות</a><a href="../why.html">למה אנחנו</a><a href="../how.html">איך זה עובד</a><a href="../faq.html">שאלות נפוצות</a><a href="../contact.html">צור קשר</a></nav>
-<a class="btn btn-sky" href="../index.html#plan">בקשו הצעה</a></div></header>
+<nav><a href="index.html">יעדים בתאילנד</a><a href="europe.html">יעדים באירופה</a><a href="../services.html">טיולים וחבילות</a><a href="../why.html">למה אנחנו</a><a href="../how.html">איך זה עובד</a><a href="../faq.html">שאלות נפוצות</a><a href="../contact.html">צור קשר</a><a href="agents.html">דרושים</a></nav>
+<a class="btn btn-sky" href="../index.html#plan">בקשו הצעה</a></div><button class="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
 
 <main>
-<div class="wrap crumbs"><a href="index.html">יעדים בתאילנד</a> / הואה הין</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / הואה הין</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/hua-hin.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בהואה הין</span>
     <h1>הואה הין</h1>
     <p class="lead">עיירת נופש ותיקה על המפרץ, קרובה לבנגקוק, עם אווירה שקטה</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%94%D7%95%D7%90%D7%94%20%D7%94%D7%99%D7%9F" target="_blank" rel="noopener">בקשו הצעה להואה הין</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה להואה הין</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-sky"><div class="big">הואה הין</div><div class="small">עיירת נופש ותיקה על המפרץ, קרובה לבנגקוק, עם אווירה שקטה</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בהואה הין</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>שוק הלילה של הואה הין</h3><p>שוק אוכל ומלאכת יד, פעיל בערב, לאורך הרחוב המרכזי.</p></div><div class="act"><span class="num">2</span><h3>שוק סיקדה</h3><p>שוק יצירתי עם מלאכות, בגדים וקפה, פתוח בעיקר בסוף השבוע.</p></div><div class="act"><span class="num">3</span><h3>הר קאו טאקיאב</h3><p>מקדש על גבעה עם נוף לחוף ולים, והליכה קצרה בין קופים.</p></div><div class="act"><span class="num">4</span><h3>הליכה על חוף הואה הין</h3><p>חוף רחב ורגוע, מתאים לשקיעה ולארוחת ערב של דגים טריים.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על הואה הין</h2>
-  <p>הואה הין היא עיירת הנופש הוותיקה של המלך בתאילנד, על חוף המפרץ, כשלוש שעות וחצי נסיעה מבנגקוק.</p>
-  <p>זו בחירה טובה למי שרוצה חוף רגוע, מסעדות ים ומלונות משפחתיים, בלי ההמון של האיים.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על הואה הין</h2><p>הואה הין היא עיירת הנופש הוותיקה של המלך בתאילנד, על חוף המפרץ, כשלוש שעות וחצי נסיעה מבנגקוק.</p><p>זו בחירה טובה למי שרוצה חוף רגוע, מסעדות ים ומלונות משפחתיים, בלי ההמון של האיים.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בהואה הין</h2>
-  <ul class="list"><li>קרבה לבנגקוק ולשדה התעופה</li><li>חוף רחב ורגוע עם מלונות איכותיים</li><li>מסעדות דגים ושווקי לילה מקומיים</li><li>נוחות למשפחות ולמי שרוצה נופש שקט</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>מרכז העיר</h3><p>הקרוב ביותר לשוק הלילה, למסעדות ולתחנת הרכבת.</p></div><div class="card"><span class="tag">אזור</span><h3>חוף הים</h3><p>חוף ארוך ורגוע עם מלונות ריזורט וגישה ישירה לים.</p></div><div class="card"><span class="tag">אזור</span><h3>דרום העיר</h3><p>אזור שקט יותר עם וילות ומלונות משפחתיים.</p></div></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/hua-hin.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>מרכז העיר</h3><p>הקרוב ביותר לשוק הלילה, למסעדות ולתחנת הרכבת.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/hua-hin.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>חוף הים</h3><p>חוף ארוך ורגוע עם מלונות ריזורט וגישה ישירה לים.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/hua-hin.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>דרום העיר</h3><p>אזור שקט יותר עם וילות ומלונות משפחתיים.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בהואה הין</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">מרכז העיר</span><h3>Marrakesh Hua Hin Resort & Spa</h3><p>מלון בהואה הין. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Marrakesh%20Hua%20Hin%20Resort%20%26%20Spa" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">חוף הים</span><h3>Hilton Hua Hin Resort & Spa</h3><p>מלון בהואה הין. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Hilton%20Hua%20Hin%20Resort%20%26%20Spa" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">חוף הים</span><h3>Hyatt Regency Hua Hin</h3><p>מלון בהואה הין. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Hyatt%20Regency%20Hua%20Hin" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">חוף הים</span><h3>Amari Hua Hin</h3><p>מלון בהואה הין. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Amari%20Hua%20Hin" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">דרום העיר</span><h3>Holiday Inn Resort Vana Nava Hua Hin</h3><p>מלון בהואה הין. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Holiday%20Inn%20Resort%20Vana%20Nava%20Hua%20Hin" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/hua-hin.jpg')"></div><span class="tag">מרכז העיר</span><h3>Marrakesh Hua Hin Resort & Spa</h3></div><div class="body"><p>מלון בהואה הין. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: הואה הין</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/hua-hin.jpg')"></div><span class="tag">חוף הים</span><h3>Hilton Hua Hin Resort & Spa</h3></div><div class="body"><p>מלון בהואה הין. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: הואה הין</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/hua-hin.jpg')"></div><span class="tag">חוף הים</span><h3>Hyatt Regency Hua Hin</h3></div><div class="body"><p>מלון בהואה הין. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: הואה הין</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/hua-hin.jpg')"></div><span class="tag">חוף הים</span><h3>Amari Hua Hin</h3></div><div class="body"><p>מלון בהואה הין. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: הואה הין</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/hua-hin.jpg')"></div><span class="tag">דרום העיר</span><h3>Holiday Inn Resort Vana Nava Hua Hin</h3></div><div class="body"><p>מלון בהואה הין. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: הואה הין</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות ריזורט על החוף</li><li>מלונות משפחתיים עם בריכות גדולות</li><li>וילות ודירות נופש לשהות ארוכה</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בהואה הין</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שוק הלילה של הואה הין</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">רכבת השיש הישנה והתחנה המלכותית</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מסעדות דגים על חוף הים בערב</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">טיול יום לפארק הלאומי ולשוקי הכפר</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>מתי כדאי להגיע להואה הין?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים ייתכנו גשמים, כדאי לבדוק לפני תאריך מסוים.</p></details><details><summary>כמה ימים מומלצים בהואה הין?</summary><p>שלושה עד ארבעה ימים מספיקים לנופש רגוע, ואפשר לשלב אותם בנסיעה לבנגקוק או לאיים.</p></details></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>מתי כדאי להגיע להואה הין?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים ייתכנו גשמים, כדאי לבדוק לפני תאריך מסוים.</p></details><details><summary>כמה ימים מומלצים בהואה הין?</summary><p>שלושה עד ארבעה ימים מספיקים לנופש רגוע, ואפשר לשלב אותם בנסיעה לבנגקוק או לאיים.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בהואה הין</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%94%D7%95%D7%90%D7%94%20%D7%94%D7%99%D7%9F" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>
@@ -85,5 +93,10 @@
 <div><a href="../privacy.html">מדיניות פרטיות</a> · <a href="../terms.html">תנאי שימוש</a> · <a href="../accessibility.html">הצהרת נגישות</a></div>
 <div><a href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener">Facebook</a></div>
 </div></footer>
+<script type="module" src="../bg-three.js"></script>
+<script src="../site-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="../site-polish.js"></script>
 </body>
 </html>

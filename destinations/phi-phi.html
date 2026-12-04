@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מלונות בפי פי | טיולים ולינה | East & West</title>
 <meta name="description" content="איים סלעיים ומפרצים טורקיזים, מהמקומות היפים ביותר בים אנדמן. מדריך לאזורי לינה, סוגי מלונות ומה לעשות בפי פי, עם הצעה מותאמת מ-East & West.">
@@ -10,71 +12,77 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
-<nav><a href="index.html">יעדים בתאילנד</a><a href="europe.html">יעדים באירופה</a><a href="../services.html">טיולים וחבילות</a><a href="../why.html">למה אנחנו</a><a href="../how.html">איך זה עובד</a><a href="../faq.html">שאלות נפוצות</a><a href="../contact.html">צור קשר</a></nav>
-<a class="btn btn-sky" href="../index.html#plan">בקשו הצעה</a></div></header>
+<nav><a href="index.html">יעדים בתאילנד</a><a href="europe.html">יעדים באירופה</a><a href="../services.html">טיולים וחבילות</a><a href="../why.html">למה אנחנו</a><a href="../how.html">איך זה עובד</a><a href="../faq.html">שאלות נפוצות</a><a href="../contact.html">צור קשר</a><a href="agents.html">דרושים</a></nav>
+<a class="btn btn-sky" href="../index.html#plan">בקשו הצעה</a></div><button class="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
 
 <main>
-<div class="wrap crumbs"><a href="index.html">יעדים בתאילנד</a> / פי פי</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / פי פי</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/phi-phi.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בפי פי</span>
     <h1>פי פי</h1>
     <p class="lead">איים סלעיים ומפרצים טורקיזים, מהמקומות היפים ביותר בים אנדמן</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A4%D7%99%20%D7%A4%D7%99" target="_blank" rel="noopener">בקשו הצעה לפי פי</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לפי פי</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-coral"><div class="big">פי פי</div><div class="small">איים סלעיים ומפרצים טורקיזים, מהמקומות היפים ביותר בים אנדמן</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בפי פי</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>מפרץ מאיה</h3><p>המפרץ המפורסם מסרט החוף. ביקור מוגבל לפי כללי הפארק הנוכחיים, כדאי לבדוק לפני ההגעה.</p></div><div class="act"><span class="num">2</span><h3>נקודת התצפית על האי</h3><p>עלייה של כ-186 מדרגות לנוף על שני מפרצים ושני חופים.</p></div><div class="act"><span class="num">3</span><h3>שנורקלינג באזור האלמוגים</h3><p>מים צלולים ודגים צבעוניים ליד החופים הסמוכים.</p></div><div class="act"><span class="num">4</span><h3>ערב בטון סאי</h3><p>הכפר הראשי של האי עם חופים, מסעדות וחיי לילה.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על פי פי</h2>
-  <p>איי פי פי הם קבוצת איים בים אנדמן, במרחק סירה קצרה מקרבי. האי המרכזי, פי פי דון, הוא היישוב העיקרי, עם מסעדות, חנויות ומלונות.</p>
-  <p>מכאן יוצאים לשנורקל ולצלילה, לחופים סגורים בין צוקים ולמפרצים נסתרים. האזור מתאים לזוגות ולמי שאוהב טבע ופעילות ימית.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על פי פי</h2><p>איי פי פי הם קבוצת איים בים אנדמן, במרחק סירה קצרה מקרבי. האי המרכזי, פי פי דון, הוא היישוב העיקרי, עם מסעדות, חנויות ומלונות.</p><p>מכאן יוצאים לשנורקל ולצלילה, לחופים סגורים בין צוקים ולמפרצים נסתרים. האזור מתאים לזוגות ולמי שאוהב טבע ופעילות ימית.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בפי פי</h2>
-  <ul class="list"><li>נופים של צוקים ומים טורקיזים</li><li>שנורקל וצלילה בשוניות מרהיבות</li><li>טיולי סירה לאיים הסמוכים</li><li>נגישות ישירה מקרבי</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>טון סאי</h3><p>המרכז והנמל, עם מסעדות, חנויות ומלונות בכל רמת מחיר.</p></div><div class="card"><span class="tag">אזור</span><h3>החוף המזרחי</h3><p>חופים שקטים ופחות צפופים, עם מלונות ריזורט.</p></div><div class="card"><span class="tag">אזור</span><h3>החוף הצפוני</h3><p>אזור שקט יותר לטבע ולשחייה.</p></div></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/phi-phi.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>טון סאי</h3><p>המרכז והנמל, עם מסעדות, חנויות ומלונות בכל רמת מחיר.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/phi-phi.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>החוף המזרחי</h3><p>חופים שקטים ופחות צפופים, עם מלונות ריזורט.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/phi-phi.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>החוף הצפוני</h3><p>אזור שקט יותר לטבע ולשחייה.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בפי פי</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">טון סאי</span><h3>OUTRIGGER Phi Phi Island Resort</h3><p>מלון בפי פי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20OUTRIGGER%20Phi%20Phi%20Island%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">טון סאי</span><h3>Ton Sai Tropical Phi Phi Island</h3><p>מלון בפי פי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Ton%20Sai%20Tropical%20Phi%20Phi%20Island" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">החוף המזרחי</span><h3>SAii Phi Phi Island Village Resort</h3><p>מלון בפי פי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20SAii%20Phi%20Phi%20Island%20Village%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">החוף המזרחי</span><h3>Viking Nature Resort</h3><p>מלון בפי פי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Viking%20Nature%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">החוף הצפוני</span><h3>Phi Phi Phu Chalet Resort</h3><p>מלון בפי פי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Phi%20Phi%20Phu%20Chalet%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/phi-phi.jpg')"></div><span class="tag">טון סאי</span><h3>OUTRIGGER Phi Phi Island Resort</h3></div><div class="body"><p>מלון בפי פי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פי פי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/phi-phi.jpg')"></div><span class="tag">טון סאי</span><h3>Ton Sai Tropical Phi Phi Island</h3></div><div class="body"><p>מלון בפי פי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פי פי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/phi-phi.jpg')"></div><span class="tag">החוף המזרחי</span><h3>SAii Phi Phi Island Village Resort</h3></div><div class="body"><p>מלון בפי פי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פי פי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/phi-phi.jpg')"></div><span class="tag">החוף המזרחי</span><h3>Viking Nature Resort</h3></div><div class="body"><p>מלון בפי פי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פי פי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/phi-phi.jpg')"></div><span class="tag">החוף הצפוני</span><h3>Phi Phi Phu Chalet Resort</h3></div><div class="body"><p>מלון בפי פי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פי פי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות ריזורט על החוף</li><li>בונגלוס ווילות קטנים</li><li>מלונות בוטיק במרכז האי</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בפי פי</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שנורקל במפרץ מאיה</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">טיול סירה לאיי פי פי</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">צפייה בנוף מנקודות התצפית שעל האי</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שקיעה על החוף</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>מתי כדאי להגיע לפי פי?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים הים סוער ויש טיולי סירות שמבוטלים.</p></details><details><summary>כמה ימים מומלצים בפי פי?</summary><p>שניים עד שלושה ימים מספיקים לטיול סירה ולשנורקל, ואפשר לשלב עם קרבי.</p></details></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>מתי כדאי להגיע לפי פי?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים הים סוער ויש טיולי סירות שמבוטלים.</p></details><details><summary>כמה ימים מומלצים בפי פי?</summary><p>שניים עד שלושה ימים מספיקים לטיול סירה ולשנורקל, ואפשר לשלב עם קרבי.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בפי פי</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A4%D7%99%20%D7%A4%D7%99" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>
@@ -85,5 +93,10 @@
 <div><a href="../privacy.html">מדיניות פרטיות</a> · <a href="../terms.html">תנאי שימוש</a> · <a href="../accessibility.html">הצהרת נגישות</a></div>
 <div><a href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener">Facebook</a></div>
 </div></footer>
+<script type="module" src="../bg-three.js"></script>
+<script src="../site-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="../site-polish.js"></script>
 </body>
 </html>

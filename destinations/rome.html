@@ -12,6 +12,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
@@ -20,64 +46,43 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="europe.html">יעדים באירופה</a> / רומא</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / רומא</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/rome.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה ברומא</span>
     <h1>רומא</h1>
     <p class="lead">עיר עתיקה של קולוסיאום, כיכרות ואוכל איטלקי אותנטי</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A8%D7%95%D7%9E%D7%90" target="_blank" rel="noopener">בקשו הצעה לרומא</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לרומא</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-orange"><div class="big">רומא</div><div class="small">עיר עתיקה של קולוסיאום, כיכרות ואוכל איטלקי אותנטי</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם ברומא</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>הקולוסיאום והפורום הרומאי</h3><p>שני אתרים עתיקים שנמצאים אחד ליד השני, ומומלץ לתאם כניסה מראש.</p></div><div class="act"><span class="num">2</span><h3>מוזיאוני הוותיקן וקפלת סיסטינה</h3><p>אוספי אמנות ענקיים שמסתיימים בקפלה עם תקרת מיכאלאנג׳לו.</p></div><div class="act"><span class="num">3</span><h3>פונטנה די טרווי ומדרגות הספרדית</h3><p>שתי נקודות מפגש מפורסמות במרכז העיר, מומלצות בערב.</p></div><div class="act"><span class="num">4</span><h3>טרסטוורה</h3><p>שכונה עממית עם מסעדות מקומיות וארוחה רומית אותנטית.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על רומא</h2>
-  <p>רומא היא עיר שבה ההיסטוריה נמצאת ברחוב, מהקולוסיאום והפורום הרומי ועד לכיכרות הבארוק ולפנתיאון.</p>
-  <p>מומלץ לשהות במרכז ההיסטורי או בטרסטוורה, שם יש מסעדות משפחתיות וסמטאות שקטות בערב.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על רומא</h2><p>רומא היא עיר שבה ההיסטוריה נמצאת ברחוב, מהקולוסיאום והפורום הרומי ועד לכיכרות הבארוק ולפנתיאון.</p><p>מומלץ לשהות במרכז ההיסטורי או בטרסטוורה, שם יש מסעדות משפחתיות וסמטאות שקטות בערב.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור ברומא</h2>
-  <ul class="list"><li>אתרים היסטוריים בכל פינה</li><li>אוכל איטלקי ברמה גבוהה בכל רמת מחיר</li><li>נוחות הליכה ברוב האזורים המרכזיים</li><li>טיולי יום לפומפיי או לטוסקנה</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>הסנטרו סטוריקו</h3><p>מרכז העיר: פנתיאון, פיאצה נבונה וטרווי. מתאים למי שרוצה לגור קרוב לאתרים.</p></div><div class="card"><span class="tag">אזור</span><h3>טרסטוורה</h3><p>שכונה עם אופי מקומי, מסעדות ובתי קפה. נעימה לערבים.</p></div><div class="card"><span class="tag">אזור</span><h3>מונטי</h3><p>שכונה קטנה ואופנתית עם חנויות וגלריות.</p></div><div class="card"><span class="tag">אזור</span><h3>פראטי ופאזה דל פופולו</h3><p>אזור שקט יחסית ליד הוותיקן, עם מלונות בכל רמת מחיר.</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות בוטיק בסנטרו סטוריקו</li><li>מלונות משפחתיים בפראטי</li><li>דירות נופש בטרסטוורה לחופשות ארוכות</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות ברומא</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">הקולוסיאום והפורום הרומי</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מוזיאוני הוותיקן וקפלת סיסטינה</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מזרקת טרווי וכיכר נבונה</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שיעור בישול פסטה מקומית</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>מתי כדאי להגיע לרומא?</summary><p>אביב וסתיו נעימים ביותר. בקיץ החום גבוה, ולכן כדאי לתכנן ביקורים באתרים בבוקר.</p></details><details><summary>כמה ימים מומלצים ברומא?</summary><p>שלושה עד חמישה ימים מספיקים לעיקר האתרים, ואפשר להוסיף יום לטיול בכפר או לאזור הקרוב.</p></details></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/rome.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>הסנטרו סטוריקו</h3><p>מרכז העיר: פנתיאון, פיאצה נבונה וטרווי. מתאים למי שרוצה לגור קרוב לאתרים.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/rome.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>טרסטוורה</h3><p>שכונה עם אופי מקומי, מסעדות ובתי קפה. נעימה לערבים.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/rome.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>מונטי</h3><p>שכונה קטנה ואופנתית עם חנויות וגלריות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/rome.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>פראטי ופאזה דל פופולו</h3><p>אזור שקט יחסית ליד הוותיקן, עם מלונות בכל רמת מחיר.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים ברומא</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">ויה דל באבואינו</span><h3>Hotel de Russie</h3><p>מלון ברומא. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Hotel%20de%20Russie" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">טריניטה דיי מונטי</span><h3>Hassler Roma</h3><p>מלון ברומא. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Hassler%20Roma" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">ויה לודוביסי</span><h3>Hotel Eden Rome</h3><p>מלון ברומא. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Hotel%20Eden%20Rome" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">ויה ונטו</span><h3>St. Regis Rome</h3><p>מלון ברומא. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20St.%20Regis%20Rome" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">פיאצה נבונה</span><h3>Hotel Raphael</h3><p>מלון ברומא. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Hotel%20Raphael" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/rome.jpg')"></div><span class="tag">ויה דל באבואינו</span><h3>Hotel de Russie</h3></div><div class="body"><p>מלון ברומא. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: רומא</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/rome.jpg')"></div><span class="tag">טריניטה דיי מונטי</span><h3>Hassler Roma</h3></div><div class="body"><p>מלון ברומא. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: רומא</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/rome.jpg')"></div><span class="tag">ויה לודוביסי</span><h3>Hotel Eden Rome</h3></div><div class="body"><p>מלון ברומא. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: רומא</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/rome.jpg')"></div><span class="tag">ויה ונטו</span><h3>St. Regis Rome</h3></div><div class="body"><p>מלון ברומא. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: רומא</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/rome.jpg')"></div><span class="tag">פיאצה נבונה</span><h3>Hotel Raphael</h3></div><div class="body"><p>מלון ברומא. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: רומא</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>מתי כדאי להגיע לרומא?</summary><p>אביב וסתיו נעימים ביותר. בקיץ החום גבוה, ולכן כדאי לתכנן ביקורים באתרים בבוקר.</p></details><details><summary>כמה ימים מומלצים ברומא?</summary><p>שלושה עד חמישה ימים מספיקים לעיקר האתרים, ואפשר להוסיף יום לטיול בכפר או לאזור הקרוב.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה ברומא</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A8%D7%95%D7%9E%D7%90" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>

@@ -12,6 +12,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
@@ -20,63 +46,43 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="index.html">יעדים בתאילנד</a> / קרבי</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / קרבי</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/krabi.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בקרבי</span>
     <h1>קרבי</h1>
     <p class="lead">צוקי סלע ענקיים, מפרצים טורקיזים ואיים שקטים בים אנדמן</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A7%D7%A8%D7%91%D7%99" target="_blank" rel="noopener">בקשו הצעה לקרבי</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לקרבי</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-coral"><div class="big">קרבי</div><div class="small">צוקי סלע ענקיים, מפרצים טורקיזים ואיים שקטים בים אנדמן</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בקרבי</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>נקודת התצפית על ריילי</h3><p>עלייה קצרה לנוף על מפרץ ריילי ועל הצוקים הענקיים.</p></div><div class="act"><span class="num">2</span><h3>בריכת הזמרגד</h3><p>בריכת מים טבעית בעומק יער גשם, מתאימה להליכה קלה ולרחצה.</p></div><div class="act"><span class="num">3</span><h3>סיור איי אנדמן ביום אחד</h3><p>שייט בין האיים הסמוכים לשנורקלינג ולשחייה במפרצים.</p></div><div class="act"><span class="num">4</span><h3>ערב על חוף אוו נאנג</h3><p>ארוחת ערב על החוף ושוק מקומי קטן לפני החזרה ללינה.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על קרבי</h2>
-  <p>קרבי נמצאת על חוף ים אנדמן ומוכרת בזכות צוקי הסלע הגירי הענקיים שמזדקרים מן הים. מכאן קל להגיע לאיים הסמוכים, לחופי רליי השקטים ולמפרצים נסתרים.</p>
-  <p>האזור מתאים לחופשות של טיולים ופעילויות, אבל גם למי שרוצה לנוח על החוף בערבים עם מסעדות ואווירה נעימה.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על קרבי</h2><p>קרבי נמצאת על חוף ים אנדמן ומוכרת בזכות צוקי הסלע הגירי הענקיים שמזדקרים מן הים. מכאן קל להגיע לאיים הסמוכים, לחופי רליי השקטים ולמפרצים נסתרים.</p><p>האזור מתאים לחופשות של טיולים ופעילויות, אבל גם למי שרוצה לנוח על החוף בערבים עם מסעדות ואווירה נעימה.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בקרבי</h2>
-  <ul class="list"><li>נוף של צוקים וסלעים שאין בהרבה מקומות</li><li>טיולי יום מפורסמים לארבעה איים ולפי פי</li><li>אפשרות לטפס, לשוט בקיאק ולצלול</li><li>מלונות בכל רמת מחיר, מבוטיק ועד ריזורט</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>או נאנג</h3><p>העיירה הגדולה והתוססת, עם מסעדות, חנויות וגישה נוחה לסירות.</p></div><div class="card"><span class="tag">אזור</span><h3>רליי</h3><p>חוף מוקף צוקים, נגיש רק בסירה. שקט, יפה ומתאים לזוגות.</p></div><div class="card"><span class="tag">אזור</span><h3>קלונג מואנג</h3><p>חוף רגוע וארוך, פחות מתויר, עם מלונות משפחתיים.</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות על החוף באו נאנג</li><li>בונגלוס שקטים ברליי או בקלונג מואנג</li><li>מלונות משפחתיים עם בריכה</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בקרבי</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">טיול ארבעת האיים בסירה</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">בריכת אמרלד ומפלי עץ בג'ונגל</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מקדש טייגר קייב והטיפוס למעלה</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">קיאק במפרץ או שייט לאיי פי פי</p></div></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/krabi.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>או נאנג</h3><p>העיירה הגדולה והתוססת, עם מסעדות, חנויות וגישה נוחה לסירות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/krabi.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>רליי</h3><p>חוף מוקף צוקים, נגיש רק בסירה. שקט, יפה ומתאים לזוגות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/krabi.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>קלונג מואנג</h3><p>חוף רגוע וארוך, פחות מתויר, עם מלונות משפחתיים.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בקרבי</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">ריילי</span><h3>Rayavadee</h3><p>מלון בקרבי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Rayavadee" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">או נאנג</span><h3>Avani Ao Nang Cliff Krabi Resort</h3><p>מלון בקרבי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Avani%20Ao%20Nang%20Cliff%20Krabi%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">או נאנג</span><h3>Centara Ao Nang Beach Resort & Spa Krabi</h3><p>מלון בקרבי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Centara%20Ao%20Nang%20Beach%20Resort%20%26%20Spa%20Krabi" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">או נאנג</span><h3>Holiday Inn Resort Krabi Ao Nang</h3><p>מלון בקרבי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Holiday%20Inn%20Resort%20Krabi%20Ao%20Nang" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">קרבי</span><h3>Amari Vogue Krabi</h3><p>מלון בקרבי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Amari%20Vogue%20Krabi" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">קרבי</span><h3>Banyan Tree Krabi</h3><p>מלון בקרבי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Banyan%20Tree%20Krabi" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/krabi.jpg')"></div><span class="tag">ריילי</span><h3>Rayavadee</h3></div><div class="body"><p>מלון בקרבי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קרבי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/krabi.jpg')"></div><span class="tag">או נאנג</span><h3>Avani Ao Nang Cliff Krabi Resort</h3></div><div class="body"><p>מלון בקרבי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קרבי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/krabi.jpg')"></div><span class="tag">או נאנג</span><h3>Centara Ao Nang Beach Resort & Spa Krabi</h3></div><div class="body"><p>מלון בקרבי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קרבי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/krabi.jpg')"></div><span class="tag">או נאנג</span><h3>Holiday Inn Resort Krabi Ao Nang</h3></div><div class="body"><p>מלון בקרבי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קרבי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/krabi.jpg')"></div><span class="tag">קרבי</span><h3>Amari Vogue Krabi</h3></div><div class="body"><p>מלון בקרבי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קרבי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/krabi.jpg')"></div><span class="tag">קרבי</span><h3>Banyan Tree Krabi</h3></div><div class="body"><p>מלון בקרבי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קרבי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>האם קרבי מתאימה לחופשה משפחתית?</summary><p>כן, במיוחד באזור קלונג מואנג ובאו נאנג, שיש בהם מלונות מתאימים ופעילויות לילדים.</p></details><details><summary>מתי מומלץ להגיע לקרבי?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים הים יכול להיות סוער ויש טיולי סירות שמבוטלים.</p></details></div>
-</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>האם קרבי מתאימה לחופשה משפחתית?</summary><p>כן, במיוחד באזור קלונג מואנג ובאו נאנג, שיש בהם מלונות מתאימים ופעילויות לילדים.</p></details><details><summary>מתי מומלץ להגיע לקרבי?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים הים יכול להיות סוער ויש טיולי סירות שמבוטלים.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בקרבי</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A7%D7%A8%D7%91%D7%99" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>

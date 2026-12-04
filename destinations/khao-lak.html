@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מלונות בקאו לאק | טיולים ולינה | East & West</title>
 <meta name="description" content="חוף רגוע על ים אנדמן, קרוב לפארק הלאומי ולאיי סימילאן. מדריך לאזורי לינה, סוגי מלונות ומה לעשות בקאו לאק, עם הצעה מותאמת מ-East & West.">
@@ -10,71 +12,77 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
-<nav><a href="index.html">יעדים בתאילנד</a><a href="europe.html">יעדים באירופה</a><a href="../services.html">טיולים וחבילות</a><a href="../why.html">למה אנחנו</a><a href="../how.html">איך זה עובד</a><a href="../faq.html">שאלות נפוצות</a><a href="../contact.html">צור קשר</a></nav>
-<a class="btn btn-sky" href="../index.html#plan">בקשו הצעה</a></div></header>
+<nav><a href="index.html">יעדים בתאילנד</a><a href="europe.html">יעדים באירופה</a><a href="../services.html">טיולים וחבילות</a><a href="../why.html">למה אנחנו</a><a href="../how.html">איך זה עובד</a><a href="../faq.html">שאלות נפוצות</a><a href="../contact.html">צור קשר</a><a href="agents.html">דרושים</a></nav>
+<a class="btn btn-sky" href="../index.html#plan">בקשו הצעה</a></div><button class="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
 
 <main>
-<div class="wrap crumbs"><a href="index.html">יעדים בתאילנד</a> / קאו לאק</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / קאו לאק</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/khao-lak.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בקאו לאק</span>
     <h1>קאו לאק</h1>
     <p class="lead">חוף רגוע על ים אנדמן, קרוב לפארק הלאומי ולאיי סימילאן</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A7%D7%90%D7%95%20%D7%9C%D7%90%D7%A7" target="_blank" rel="noopener">בקשו הצעה לקאו לאק</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לקאו לאק</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-navy"><div class="big">קאו לאק</div><div class="small">חוף רגוע על ים אנדמן, קרוב לפארק הלאומי ולאיי סימילאן</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בקאו לאק</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>פארק קאו סוק הלאומי</h3><p>יער גשם עתיק עם אגם, שביל הליכה ואפשרות ללינה על המים.</p></div><div class="act"><span class="num">2</span><h3>איי סימילאן</h3><p>פארק ימי לאומי עם מים צלולים; השייטים פועלים בעיקר בעונה היבשה.</p></div><div class="act"><span class="num">3</span><h3>מוזיאון הצונאמי בבאן נאם קם</h3><p>מוזיאון שמספר על הצונאמי של 2004 ועל השיקום של האזור.</p></div><div class="act"><span class="num">4</span><h3>שנורקלינג באיים הסמוכים</h3><p>שייט קצר לשוניות ולמים צלולים, לפי תנאי מזג האוויר.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על קאו לאק</h2>
-  <p>קאו לאק נמצאת על חוף ים אנדמן, במרחק נסיעה קצרה מהנמל לאיי סימילאן, שנחשבים לאחד המקומות היפים לצלילה בתאילנד.</p>
-  <p>האזור שקט וירוק, עם חופים ארוכים ומלונות משפחתיים, ומתאים למי שרוצה לנוח ולטייל בטבע.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על קאו לאק</h2><p>קאו לאק נמצאת על חוף ים אנדמן, במרחק נסיעה קצרה מהנמל לאיי סימילאן, שנחשבים לאחד המקומות היפים לצלילה בתאילנד.</p><p>האזור שקט וירוק, עם חופים ארוכים ומלונות משפחתיים, ומתאים למי שרוצה לנוח ולטייל בטבע.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בקאו לאק</h2>
-  <ul class="list"><li>קרבה לאיי סימילאן לצלילה ושנורקל</li><li>חופים שקטים עם מלונות ריזורט</li><li>פארק לאומי ירוק וטיולי טבע</li><li>נופש רגוע, פחות מתויר מפוקט</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>חוף נאנג תונג</h3><p>החוף המרכזי של האזור, עם מסעדות ומלונות נוחים.</p></div><div class="card"><span class="tag">אזור</span><h3>חוף בנג ניאנג</h3><p>חוף רגוע ומלונות ריזורט בסביבה ירוקה.</p></div><div class="card"><span class="tag">אזור</span><h3>הפארק הלאומי</h3><p>אזור טבע, מתאים למי שרוצה לטייל ביערות ולשחות במפלים.</p></div></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/khao-lak.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>חוף נאנג תונג</h3><p>החוף המרכזי של האזור, עם מסעדות ומלונות נוחים.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/khao-lak.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>חוף בנג ניאנג</h3><p>חוף רגוע ומלונות ריזורט בסביבה ירוקה.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/khao-lak.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>הפארק הלאומי</h3><p>אזור טבע, מתאים למי שרוצה לטייל ביערות ולשחות במפלים.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בקאו לאק</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">צפון האזור</span><h3>Outrigger Khao Lak Beach Resort</h3><p>מלון בקאו לאק. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Outrigger%20Khao%20Lak%20Beach%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">חוק כאק</span><h3>JW Marriott Khao Lak Resort and Spa</h3><p>מלון בקאו לאק. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20JW%20Marriott%20Khao%20Lak%20Resort%20and%20Spa" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">חוף הים</span><h3>Moracea by Khao Lak Resort</h3><p>מלון בקאו לאק. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Moracea%20by%20Khao%20Lak%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">חוף הים</span><h3>La Flora Khao Lak</h3><p>מלון בקאו לאק. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20La%20Flora%20Khao%20Lak" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">פנים הארץ</span><h3>Khaolak Forest Resort</h3><p>מלון בקאו לאק. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Khaolak%20Forest%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">בנגסאק</span><h3>Bangsak Village</h3><p>מלון בקאו לאק. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Bangsak%20Village" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/khao-lak.jpg')"></div><span class="tag">צפון האזור</span><h3>Outrigger Khao Lak Beach Resort</h3></div><div class="body"><p>מלון בקאו לאק. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קאו לאק</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/khao-lak.jpg')"></div><span class="tag">חוק כאק</span><h3>JW Marriott Khao Lak Resort and Spa</h3></div><div class="body"><p>מלון בקאו לאק. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קאו לאק</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/khao-lak.jpg')"></div><span class="tag">חוף הים</span><h3>Moracea by Khao Lak Resort</h3></div><div class="body"><p>מלון בקאו לאק. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קאו לאק</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/khao-lak.jpg')"></div><span class="tag">חוף הים</span><h3>La Flora Khao Lak</h3></div><div class="body"><p>מלון בקאו לאק. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קאו לאק</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/khao-lak.jpg')"></div><span class="tag">פנים הארץ</span><h3>Khaolak Forest Resort</h3></div><div class="body"><p>מלון בקאו לאק. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קאו לאק</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/khao-lak.jpg')"></div><span class="tag">בנגסאק</span><h3>Bangsak Village</h3></div><div class="body"><p>מלון בקאו לאק. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קאו לאק</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות ריזורט על החוף</li><li>מלונות בוטיק קטנים בתוך הטבע</li><li>מלונות משפחתיים עם בריכות</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בקאו לאק</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">יציאה לאיי סימילאן לצלילה ושנורקל</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">טיול בפארק הלאומי ח'או סוק</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">ביקור במוזיאון הצונאמי</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שקיעה על החוף וארוחת ערב ים</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>האם קאו לאק מתאימה למשפחות?</summary><p>כן, יש בה מלונות משפחתיים רבים, והחופים רגועים ומתאימים לילדים.</p></details><details><summary>מתי כדאי להגיע לקאו לאק?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים הים יכול להיות סוער ויש טיולי סירות שמבוטלים.</p></details></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>האם קאו לאק מתאימה למשפחות?</summary><p>כן, יש בה מלונות משפחתיים רבים, והחופים רגועים ומתאימים לילדים.</p></details><details><summary>מתי כדאי להגיע לקאו לאק?</summary><p>בדרך כלל בין נובמבר לאפריל. בחודשים האחרים הים יכול להיות סוער ויש טיולי סירות שמבוטלים.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בקאו לאק</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A7%D7%90%D7%95%20%D7%9C%D7%90%D7%A7" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>
@@ -85,5 +93,10 @@
 <div><a href="../privacy.html">מדיניות פרטיות</a> · <a href="../terms.html">תנאי שימוש</a> · <a href="../accessibility.html">הצהרת נגישות</a></div>
 <div><a href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener">Facebook</a></div>
 </div></footer>
+<script type="module" src="../bg-three.js"></script>
+<script src="../site-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="../site-polish.js"></script>
 </body>
 </html>

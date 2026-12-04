@@ -12,6 +12,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
@@ -20,64 +46,43 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="europe.html">יעדים באירופה</a> / לונדון</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / לונדון</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/london.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בלונדון</span>
     <h1>לונדון</h1>
     <p class="lead">עיר של מוזיאונים, תיאטרון ושכונות עם אופי משלהן</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%9C%D7%95%D7%A0%D7%93%D7%95%D7%9F" target="_blank" rel="noopener">בקשו הצעה ללונדון</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה ללונדון</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-navy"><div class="big">לונדון</div><div class="small">עיר של מוזיאונים, תיאטרון ושכונות עם אופי משלהן</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בלונדון</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>ביג בן והפרלמנט</h3><p>מבנה הפרלמנט וגשר ווסטמינסטר לאורך נהר התמזה.</p></div><div class="act"><span class="num">2</span><h3>לונדון איי</h3><p>גלגל ענק עם נוף רחב על העיר, במיוחד בערב.</p></div><div class="act"><span class="num">3</span><h3>שוק בורו</h3><p>שוק אוכל מסורתי עם מוכרים מכל העולם.</p></div><div class="act"><span class="num">4</span><h3>גשר הטאואר</h3><p>גשר תלוי עתיק עם מגדל שמכיל מוזיאון וקומה תצפית.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על לונדון</h2>
-  <p>לונדון היא עיר גדולה ומגוונת, עם מוזיאונים רבים בחינם, תיאטרון ווסט אנד ושווקים ישנים.</p>
-  <p>העיר מחולקת לשכונות רבות, ולכן כדאי לבחור אזור לינה לפי מה שאתם רוצים לעשות.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על לונדון</h2><p>לונדון היא עיר גדולה ומגוונת, עם מוזיאונים רבים בחינם, תיאטרון ווסט אנד ושווקים ישנים.</p><p>העיר מחולקת לשכונות רבות, ולכן כדאי לבחור אזור לינה לפי מה שאתם רוצים לעשות.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בלונדון</h2>
-  <ul class="list"><li>מוזיאונים רבים שהכניסה אליהם חינמית</li><li>מערכת תחבורה ציבורית רחבה</li><li>תיאטרון, מוזיקה וקולנוע ברמה עולמית</li><li>שווקים ומסעדות מכל העולם</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>וסטמינסטר וסנט ג'יימס</h3><p>אזור מרכזי עם ביג בן, פארק סנט ג'יימס ושדרות מרשימות.</p></div><div class="card"><span class="tag">אזור</span><h3>קובנט גארדן וסוהו</h3><p>שכונות עם תיאטראות, בתי קפה וחנויות.</p></div><div class="card"><span class="tag">אזור</span><h3>קנסינגטון</h3><p>אזור מוזיאונים ופארקים, מתאים למשפחות.</p></div><div class="card"><span class="tag">אזור</span><h3>שורדיץ'</h3><p>שכונה צעירה ואמנותית, עם שווקים ובתי קפה.</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות במרכז העיר ליד תחנות מטרו</li><li>מלונות משפחתיים בקנסינגטון</li><li>מלונות בוטיק בשורדיץ'</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בלונדון</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">הביג בן ובית הפרלמנט</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מוזיאון הבריטי והגלריה הלאומית</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שוק בורו מרקט</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">הצגה בווסט אנד</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>מתי כדאי להגיע ללונדון?</summary><p>מאי עד ספטמבר נחשבים לתקופה הנעימה ביותר. בחורף יורד יותר גשם, אבל המחירים נמוכים יותר.</p></details><details><summary>כמה ימים צריך בלונדון?</summary><p>חמישה עד שבעה ימים מאפשרים לראות את עיקר האתרים והשכונות.</p></details></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/london.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>וסטמינסטר וסנט ג'יימס</h3><p>אזור מרכזי עם ביג בן, פארק סנט ג'יימס ושדרות מרשימות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/london.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>קובנט גארדן וסוהו</h3><p>שכונות עם תיאטראות, בתי קפה וחנויות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/london.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>קנסינגטון</h3><p>אזור מוזיאונים ופארקים, מתאים למשפחות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/london.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>שורדיץ'</h3><p>שכונה צעירה ואמנותית, עם שווקים ובתי קפה.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בלונדון</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">סטרנד</span><h3>The Savoy</h3><p>מלון בלונדון. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20The%20Savoy" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">מייפייר</span><h3>Claridge's</h3><p>מלון בלונדון. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Claridge's" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">פיקדילי</span><h3>The Ritz London</h3><p>מלון בלונדון. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20The%20Ritz%20London" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">וייטהול</span><h3>Corinthia London</h3><p>מלון בלונדון. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Corinthia%20London" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">ריג'נט סטריט</span><h3>The Langham, London</h3><p>מלון בלונדון. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20The%20Langham%2C%20London" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/london.jpg')"></div><span class="tag">סטרנד</span><h3>The Savoy</h3></div><div class="body"><p>מלון בלונדון. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: לונדון</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/london.jpg')"></div><span class="tag">מייפייר</span><h3>Claridge's</h3></div><div class="body"><p>מלון בלונדון. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: לונדון</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/london.jpg')"></div><span class="tag">פיקדילי</span><h3>The Ritz London</h3></div><div class="body"><p>מלון בלונדון. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: לונדון</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/london.jpg')"></div><span class="tag">וייטהול</span><h3>Corinthia London</h3></div><div class="body"><p>מלון בלונדון. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: לונדון</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/london.jpg')"></div><span class="tag">ריג'נט סטריט</span><h3>The Langham, London</h3></div><div class="body"><p>מלון בלונדון. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: לונדון</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>מתי כדאי להגיע ללונדון?</summary><p>מאי עד ספטמבר נחשבים לתקופה הנעימה ביותר. בחורף יורד יותר גשם, אבל המחירים נמוכים יותר.</p></details><details><summary>כמה ימים צריך בלונדון?</summary><p>חמישה עד שבעה ימים מאפשרים לראות את עיקר האתרים והשכונות.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בלונדון</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%9C%D7%95%D7%A0%D7%93%D7%95%D7%9F" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>

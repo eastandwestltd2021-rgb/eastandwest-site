@@ -12,6 +12,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
@@ -20,63 +46,43 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="index.html">יעדים בתאילנד</a> / קו סמוי</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / קו סמוי</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/koh-samui.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בקו סמוי</span>
     <h1>קו סמוי</h1>
     <p class="lead">האי של מפרץ תאילנד, עם מים שקטים, מפלים וחופים רגועים</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A7%D7%95%20%D7%A1%D7%9E%D7%95%D7%99" target="_blank" rel="noopener">בקשו הצעה לקו סמוי</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לקו סמוי</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-teal"><div class="big">קו סמוי</div><div class="small">האי של מפרץ תאילנד, עם מים שקטים, מפלים וחופים רגועים</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בקו סמוי</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>מפלי נאם טוק הין קראט</h3><p>מפל יפה ביער גשם, קצר להליכה ומתאים למשפחות.</p></div><div class="act"><span class="num">2</span><h3>וואט פלאי לאם והבודהה הגדול</h3><p>מקדש על חוף עם פסל בודהה גדול ונוף לים ולאיים הסמוכים.</p></div><div class="act"><span class="num">3</span><h3>שנורקלינג באנג תונג</h3><p>שייט לפארק הימי הלאומי של איי אנג תונג, עם מים צלולים ושוניות.</p></div><div class="act"><span class="num">4</span><h3>שוק הלילה בצ׳אוונג</h3><p>אוכל, בגדים וחופש לשוטט בערב, קרוב לחוף המרכזי.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על קו סמוי</h2>
-  <p>קו סמוי הוא האי השני בגודלו בתאילנד, ונמצא במפרץ תאילנד, בצד המזרחי של המדינה. האי מוכר בזכות חופיו, מלונות הנופש שלו והמפלים שבתוך היערות.</p>
-  <p>רוב המטיילים מגיעים לחופשת חוף, אבל יש גם הרבה מה לעשות מחוץ לחוף: שייט לגן הימי אנג תונג, מקדשים, סדנאות בישול וטיולי טבע.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על קו סמוי</h2><p>קו סמוי הוא האי השני בגודלו בתאילנד, ונמצא במפרץ תאילנד, בצד המזרחי של המדינה. האי מוכר בזכות חופיו, מלונות הנופש שלו והמפלים שבתוך היערות.</p><p>רוב המטיילים מגיעים לחופשת חוף, אבל יש גם הרבה מה לעשות מחוץ לחוף: שייט לגן הימי אנג תונג, מקדשים, סדנאות בישול וטיולי טבע.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בקו סמוי</h2>
-  <ul class="list"><li>חופים נקיים ומים רדודים ונוחים לשחייה</li><li>מגוון מלונות ריזורט ובוטיק</li><li>טיולי יום מאורגנים לגנים ימיים ולאיים סמוכים</li><li>שדה תעופה על האי עם טיסות פנים נוחות</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>צ'אוונג</h3><p>החוף הגדול והתוסס ביותר, עם מסעדות, מועדונים וחנויות.</p></div><div class="card"><span class="tag">אזור</span><h3>לאמאי</h3><p>אזור מעורב, שקט יחסית, עם מלונות בכל רמת מחיר.</p></div><div class="card"><span class="tag">אזור</span><h3>בופוט</h3><p>כפר דייגים ישן עם בתי קפה ובוטיקים, שקט וציורי.</p></div><div class="card"><span class="tag">אזור</span><h3>מאנאם</h3><p>החוף השקט והפחות מתויר בצפון האי, מתאים לחופשה רגועה.</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>ריזורטים על החוף עם גישה ישירה לים</li><li>וילות פרטיות עם בריכה</li><li>מלונות משפחתיים באזורים שקטים</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בקו סמוי</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שייט לגן הימי אנג תונג</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">הביג בודהה של סמוי ומקדשים באזור</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מפלי נה מואנג בתוך היער</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שיעור בישול תאילנדי או עיסוי מסורתי</p></div></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/koh-samui.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>צ'אוונג</h3><p>החוף הגדול והתוסס ביותר, עם מסעדות, מועדונים וחנויות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/koh-samui.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>לאמאי</h3><p>אזור מעורב, שקט יחסית, עם מלונות בכל רמת מחיר.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/koh-samui.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>בופוט</h3><p>כפר דייגים ישן עם בתי קפה ובוטיקים, שקט וציורי.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/koh-samui.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>מאנאם</h3><p>החוף השקט והפחות מתויר בצפון האי, מתאים לחופשה רגועה.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בקו סמוי</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">קו סמוי</span><h3>Renaissance Koh Samui Resort & Spa</h3><p>מלון בקו סמוי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Renaissance%20Koh%20Samui%20Resort%20%26%20Spa" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">קו סמוי</span><h3>Melia Koh Samui</h3><p>מלון בקו סמוי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Melia%20Koh%20Samui" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">קו סמוי</span><h3>Napasai, A Belmond Hotel, Koh Samui</h3><p>מלון בקו סמוי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Napasai%2C%20A%20Belmond%20Hotel%2C%20Koh%20Samui" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">צ'ונג מון</span><h3>Sala Samui Choengmon Beach Resort</h3><p>מלון בקו סמוי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Sala%20Samui%20Choengmon%20Beach%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">קו סמוי</span><h3>La Vida Samui</h3><p>מלון בקו סמוי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20La%20Vida%20Samui" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">קו סמוי</span><h3>NH Collection Samui Peace Resort</h3><p>מלון בקו סמוי. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20NH%20Collection%20Samui%20Peace%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/koh-samui.jpg')"></div><span class="tag">קו סמוי</span><h3>Renaissance Koh Samui Resort & Spa</h3></div><div class="body"><p>מלון בקו סמוי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קו סמוי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/koh-samui.jpg')"></div><span class="tag">קו סמוי</span><h3>Melia Koh Samui</h3></div><div class="body"><p>מלון בקו סמוי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קו סמוי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/koh-samui.jpg')"></div><span class="tag">קו סמוי</span><h3>Napasai, A Belmond Hotel, Koh Samui</h3></div><div class="body"><p>מלון בקו סמוי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קו סמוי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/koh-samui.jpg')"></div><span class="tag">צ'ונג מון</span><h3>Sala Samui Choengmon Beach Resort</h3></div><div class="body"><p>מלון בקו סמוי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קו סמוי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/koh-samui.jpg')"></div><span class="tag">קו סמוי</span><h3>La Vida Samui</h3></div><div class="body"><p>מלון בקו סמוי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קו סמוי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/koh-samui.jpg')"></div><span class="tag">קו סמוי</span><h3>NH Collection Samui Peace Resort</h3></div><div class="body"><p>מלון בקו סמוי. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: קו סמוי</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>האם הים בקו סמוי מתאים לילדים?</summary><p>רוב החופים רדודים ונוחים לשחייה, ובחלק מהמלונות יש בריכות מיוחדות לילדים.</p></details><details><summary>מתי כדאי להגיע לקו סמוי?</summary><p>בדרך כלל ינואר עד אוגוסט, כי צד המפרץ מושפע מגשמי הכסיל באוקטובר עד דצמבר. כדאי לבדוק לפני תאריך מסוים.</p></details></div>
-</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>האם הים בקו סמוי מתאים לילדים?</summary><p>רוב החופים רדודים ונוחים לשחייה, ובחלק מהמלונות יש בריכות מיוחדות לילדים.</p></details><details><summary>מתי כדאי להגיע לקו סמוי?</summary><p>בדרך כלל ינואר עד אוגוסט, כי צד המפרץ מושפע מגשמי הכסיל באוקטובר עד דצמבר. כדאי לבדוק לפני תאריך מסוים.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בקו סמוי</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A7%D7%95%20%D7%A1%D7%9E%D7%95%D7%99" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>

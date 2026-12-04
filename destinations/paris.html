@@ -12,6 +12,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
@@ -20,64 +46,43 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="europe.html">יעדים באירופה</a> / פריז</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / פריז</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/paris.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בפריז</span>
     <h1>פריז</h1>
     <p class="lead">בירת האופנה והאמנות, עם שדרות רחבות, בתי קפה וגן הרי נוף</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A4%D7%A8%D7%99%D7%96" target="_blank" rel="noopener">בקשו הצעה לפריז</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לפריז</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-deep"><div class="big">פריז</div><div class="small">בירת האופנה והאמנות, עם שדרות רחבות, בתי קפה וגן הרי נוף</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בפריז</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>מגדל אייפל ושדה מארס</h3><p>נוף מהמגדל ומהגנים שמסביב, במיוחד לקראת שקיעה.</p></div><div class="act"><span class="num">2</span><h3>מוזיאון הלובר</h3><p>אחד המוזיאונים הגדולים בעולם, עם מונה ליזה ופסלי העת העתיקה.</p></div><div class="act"><span class="num">3</span><h3>מונמרטר וסאקרה-קר</h3><p>שכונת אמנים עתיקה עם כנסייה על גבעה ונוף רחב לעיר.</p></div><div class="act"><span class="num">4</span><h3>שייט על הסיין</h3><p>סיור קצר על הנהר שמציג את הגשרים והמונומנטים של העיר.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על פריז</h2>
-  <p>פריז היא אחת הערים המוכרות בעולם, עם שכונות שונות זו מזו: מהרובע הפריזאי הישן ועד לשדרות הגדולות והמסעדות של סן ז'רמן.</p>
-  <p>הלינה כאן מתאימה לכל תקציב. מומלץ לשהות באזור מרכזי עם תחנות מטרו טובות, כדי לחסוך זמן בהגעה לאתרים.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על פריז</h2><p>פריז היא אחת הערים המוכרות בעולם, עם שכונות שונות זו מזו: מהרובע הפריזאי הישן ועד לשדרות הגדולות והמסעדות של סן ז'רמן.</p><p>הלינה כאן מתאימה לכל תקציב. מומלץ לשהות באזור מרכזי עם תחנות מטרו טובות, כדי לחסוך זמן בהגעה לאתרים.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בפריז</h2>
-  <ul class="list"><li>תחבורה ציבורית מצוינת (מטרו ורכבת פרברים)</li><li>מוזיאונים, גלריות ואדריכלות מרהיבה לאורך כל השנה</li><li>שכונות שונות עם אופי משלהן</li><li>נקודת מוצא לטיולי יום לוורסאי ולנורמנדי</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>המארה'</h3><p>שכונה היסטורית עם בוטיקים, גלריות ובתי קפה. מתאימה למי שאוהב לטייל ברגל.</p></div><div class="card"><span class="tag">אזור</span><h3>סן ז'רמן</h3><p>אזור בתי קפה ספרותיים וחנויות, קרוב לסיין ולרובע הלטיני.</p></div><div class="card"><span class="tag">אזור</span><h3>אופרה ושאנז אליזה</h3><p>מרכזי קניות ומלונות יוקרה, קרוב לתחנות מטרו מרכזיות.</p></div><div class="card"><span class="tag">אזור</span><h3>מונמרטר</h3><p>שכונה ציורית עם רחובות מדרגות, כיכר טרטר ונוף לעיר.</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות בוטיק בתוך השכונות ההיסטוריות</li><li>מלונות יוקרה בשדרות הגדולות</li><li>דירות נופש עם מטבח לחופשות ארוכות</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בפריז</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מגדל אייפל והנוף מהשדה דה מארס</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">סיור במוזיאון הלובר</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שייט בנהר הסיין בערב</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">טיול יום לארמון ורסאי</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>מתי כדאי להגיע לפריז?</summary><p>אביב (אפריל–יוני) וסתיו (ספטמבר–אוקטובר) נחשבים לתקופות הנעימות ביותר. בקיץ ההמון גדול ובחורף קר יותר.</p></details><details><summary>כמה ימים צריך בפריז?</summary><p>בדרך כלל ארבעה עד חמישה ימים מאפשרים לראות את עיקר האתרים בקצב נוח.</p></details></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/paris.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>המארה'</h3><p>שכונה היסטורית עם בוטיקים, גלריות ובתי קפה. מתאימה למי שאוהב לטייל ברגל.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/paris.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>סן ז'רמן</h3><p>אזור בתי קפה ספרותיים וחנויות, קרוב לסיין ולרובע הלטיני.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/paris.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>אופרה ושאנז אליזה</h3><p>מרכזי קניות ומלונות יוקרה, קרוב לתחנות מטרו מרכזיות.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/paris.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>מונמרטר</h3><p>שכונה ציורית עם רחובות מדרגות, כיכר טרטר ונוף לעיר.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בפריז</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">פובור סנט-אונורה</span><h3>Le Bristol Paris</h3><p>מלון בפריז. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Le%20Bristol%20Paris" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">אבניו מונטן</span><h3>Hôtel Plaza Athénée</h3><p>מלון בפריז. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20H%C3%B4tel%20Plaza%20Ath%C3%A9n%C3%A9e" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">ריבולי</span><h3>Le Meurice</h3><p>מלון בפריז. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Le%20Meurice" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">אבניו ד'איינה</span><h3>Shangri-La Hotel Paris</h3><p>מלון בפריז. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Shangri-La%20Hotel%20Paris" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">סן ז'רמן</span><h3>Hôtel Lutetia</h3><p>מלון בפריז. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20H%C3%B4tel%20Lutetia" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/paris.jpg')"></div><span class="tag">פובור סנט-אונורה</span><h3>Le Bristol Paris</h3></div><div class="body"><p>מלון בפריז. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פריז</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/paris.jpg')"></div><span class="tag">אבניו מונטן</span><h3>Hôtel Plaza Athénée</h3></div><div class="body"><p>מלון בפריז. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פריז</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/paris.jpg')"></div><span class="tag">ריבולי</span><h3>Le Meurice</h3></div><div class="body"><p>מלון בפריז. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פריז</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/paris.jpg')"></div><span class="tag">אבניו ד'איינה</span><h3>Shangri-La Hotel Paris</h3></div><div class="body"><p>מלון בפריז. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פריז</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/paris.jpg')"></div><span class="tag">סן ז'רמן</span><h3>Hôtel Lutetia</h3></div><div class="body"><p>מלון בפריז. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פריז</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>מתי כדאי להגיע לפריז?</summary><p>אביב (אפריל–יוני) וסתיו (ספטמבר–אוקטובר) נחשבים לתקופות הנעימות ביותר. בקיץ ההמון גדול ובחורף קר יותר.</p></details><details><summary>כמה ימים צריך בפריז?</summary><p>בדרך כלל ארבעה עד חמישה ימים מאפשרים לראות את עיקר האתרים בקצב נוח.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בפריז</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A4%D7%A8%D7%99%D7%96" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>

@@ -12,6 +12,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<style>
+  .photo-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff;background:#0B2545 center/cover no-repeat}
+  .photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.75) 100%)}
+  .photo-hero .wrap{position:relative;padding-bottom:56px;width:100%}
+  .photo-hero h1{color:#fff;font-size:clamp(40px,6vw,72px);margin:8px 0 10px}
+  .photo-hero .lead{color:#fff;font-size:20px;max-width:640px;opacity:.95}
+  .photo-hero .eyebrow{color:#7FE3D2}
+  .photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:-40px;position:relative;z-index:2}
+  .photo-strip img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18)}
+  .area-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .area-tile{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:0 18px 40px rgba(11,37,69,.16)}
+  .area-tile .img{position:absolute;inset:0;background:#0B2545 center/cover no-repeat}
+  .area-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,37,69,.88))}
+  .area-tile .txt{position:relative;z-index:2;padding:26px;}
+  .area-tile h3{color:#fff;font-size:26px;margin:4px 0 8px}
+  .area-tile p{color:#fff;opacity:.95;margin:0}
+  .hotel-photo{height:190px;background:#0B2545 center/cover no-repeat;border-radius:16px 16px 0 0;margin:0 -26px 18px}
+  .hotel-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .hotel-card .body{padding:0 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hotel-card .btn{margin-top:auto;text-align:center}
+  .hotel-caption{font-size:12px;color:#5b6b7d;margin:-8px 0 0}
+  .activity-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .activity-tiles .act{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 26px rgba(11,37,69,.08)}
+  .activity-tiles .act h3{font-size:19px;margin:0 0 6px}
+  @media (max-width:860px){.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}.area-tiles,.activity-tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><a href="../index.html"><img src="../logo.webp" alt="East and West"></a>
@@ -20,63 +46,43 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="index.html">יעדים בתאילנד</a> / פאטאיה</div>
+<div class="wrap crumbs"><a href="index.html">יעדים</a> / פאטאיה</div>
 
-<section class="dest-hero"><div class="wrap">
-  <div>
+<section class="photo-hero" style="background-image:url('../media/photos/pattaya.jpg')">
+  <div class="wrap">
     <span class="eyebrow">מלונות ולינה בפאטאיה</span>
     <h1>פאטאיה</h1>
     <p class="lead">חוף מפרץ תאילנד הקרוב לבנגקוק, עם חיי לילה, ים ואטרקציות למשפחות</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A4%D7%90%D7%98%D7%90%D7%99%D7%94" target="_blank" rel="noopener">בקשו הצעה לפאטאיה</a>
-      <a class="btn btn-outline" href="../index.html#plan">השאירו פרטים</a>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
+      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">בקשו הצעה לפאטאיה</a>
+      <a class="btn btn-outline" href="#hotels" style="color:#fff;border-color:#fff">למלונות נבחרים</a>
     </div>
   </div>
-  <div class="hero-panel p-orange"><div class="big">פאטאיה</div><div class="small">חוף מפרץ תאילנד הקרוב לבנגקוק, עם חיי לילה, ים ואטרקציות למשפחות</div></div>
+</section>
+
+<section class="section" style="padding-top:60px" id="program"><div class="wrap">
+  <h2>הפרוגרם בפאטאיה</h2>
+  <p style="margin:0 0 22px;">האטרקציות המרכזיות ליעד. שעות פתיחה, מחירים ותנאי כניסה משתנים; בדקו לפני הביקור.</p>
+  <div class="activity-tiles"><div class="act"><span class="num">1</span><h3>טיול לאי לאן</h3><p>סירה קצרה לאי עם מים צלולים, חופים ושנורקלינג.</p></div><div class="act"><span class="num">2</span><h3>מקדש האמת</h3><p>מבנה עץ מסיבי מעל הים, עם פרטים מגולפים בידי אומנים מקומיים.</p></div><div class="act"><span class="num">3</span><h3>גן הטרופי נונגנוץ</h3><p>גינה גדולה עם מופעי תרבות תאילנדית וגנים מעוצבים.</p></div><div class="act"><span class="num">4</span><h3>רחוב ההליכה והחיים הלילה</h3><p>חיי לילה תוססים, מסעדות וברים לאורך הרחוב המרכזי.</p></div></div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>על פאטאיה</h2>
-  <p>פאטאיה נמצאת על חוף מפרץ תאילנד, במרחק של כשעתיים נסיעה מבנגקוק. העיר מוכרת בזכות חיי הלילה והמופעים שלה, אבל יש בה גם חופים שקטים וטיולים לאיים סמוכים.</p>
-  <p>הנוחות בהגעה והמחירים הנוחים הופכים את פאטאיה לבחירה טובה למי שרוצה לשלב חוף ועיר במסלול קצר.</p>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>על פאטאיה</h2><p>פאטאיה נמצאת על חוף מפרץ תאילנד, במרחק של כשעתיים נסיעה מבנגקוק. העיר מוכרת בזכות חיי הלילה והמופעים שלה, אבל יש בה גם חופים שקטים וטיולים לאיים סמוכים.</p><p>הנוחות בהגעה והמחירים הנוחים הופכים את פאטאיה לבחירה טובה למי שרוצה לשלב חוף ועיר במסלול קצר.</p></div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>למה לבחור בפאטאיה</h2>
-  <ul class="list"><li>קרבה לבנגקוק ולשדה התעופה</li><li>מבחר גדול של מלונות ומסעדות</li><li>טיולי יום לאי לארן הסמוך</li><li>אטרקציות למשפחות ולמבוגרים</li></ul>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>אזורי לינה</h2>
-  <div class="card-grid"><div class="card"><span class="tag">אזור</span><h3>פאטאיה ביץ'</h3><p>המרכז התוסס עם חיי לילה, מסעדות ובילויים.</p></div><div class="card"><span class="tag">אזור</span><h3>ג'ומטיאן</h3><p>חוף ארוך ורגוע יותר, מתאים למשפחות ולמי שרוצה שקט.</p></div><div class="card"><span class="tag">אזור</span><h3>נאקלואה</h3><p>שכונה שקטה ליד הים, מוכרת במסעדות דגים ובתי קפה.</p></div></div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>סוגי לינה שכדאי לשקול</h2>
-  <ul class="list"><li>מלונות על החוף עם בריכות</li><li>מלונות משפחתיים בג'ומטיאן</li><li>מלונות נוחים באזור המרכז</li></ul>
-  <p style="margin-top:14px; font-size:15px;">בחירת המלון המדויק תלויה בתאריכים, בתקציב ובמספר הנוסעים. נשמח להציע לכם מלונות מתאימים לפי הפרטים שתשלחו לנו.</p>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>מה לעשות בפאטאיה</h2>
-  <div class="card-grid"><div class="card"><span class="num">1</span><p style="color:var(--navy); font-weight:800; font-size:17px;">טיול סירה לאי לארן</p></div><div class="card"><span class="num">2</span><p style="color:var(--navy); font-weight:800; font-size:17px;">מקדש האמת, מבנה עץ מרשים לאורך הים</p></div><div class="card"><span class="num">3</span><p style="color:var(--navy); font-weight:800; font-size:17px;">גן הטרופי נונג נוץ</p></div><div class="card"><span class="num">4</span><p style="color:var(--navy); font-weight:800; font-size:17px;">שוק הצף של פאטאיה</p></div></div>
-</div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><h2>אזורי לינה</h2><div class="area-tiles"><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/pattaya.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>פאטאיה ביץ'</h3><p>המרכז התוסס עם חיי לילה, מסעדות ובילויים.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/pattaya.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>ג'ומטיאן</h3><p>חוף ארוך ורגוע יותר, מתאים למשפחות ולמי שרוצה שקט.</p></div></a><a class="area-tile" href="#hotels"><div class="img" style="background-image:url('../media/photos/pattaya.jpg')"></div><div class="txt"><span class="tag">אזור</span><h3>נאקלואה</h3><p>שכונה שקטה ליד הים, מוכרת במסעדות דגים ובתי קפה.</p></div></a></div></div></section>
 
 <section class="section" id="hotels" style="padding-top:0"><div class="wrap">
   <h2>מלונות נבחרים בפאטאיה</h2>
-  <p style="margin:0 0 22px;">רשימה לדוגמה. ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים.</p>
-  <div class="card-grid"><div class="card hotel"><span class="tag">פאטאיה</span><h3>Amari Pattaya</h3><p>מלון בפאטאיה. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Amari%20Pattaya" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">פאטאיה</span><h3>Centara Grand Mirage Beach Resort Pattaya</h3><p>מלון בפאטאיה. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Centara%20Grand%20Mirage%20Beach%20Resort%20Pattaya" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">פאטאיה</span><h3>Grande Centre Point Pattaya</h3><p>מלון בפאטאיה. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Grande%20Centre%20Point%20Pattaya" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">צפון פאטאיה</span><h3>OZO North Pattaya</h3><p>מלון בפאטאיה. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20OZO%20North%20Pattaya" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">פאטאיה</span><h3>Pattaya Discovery Beach Hotel</h3><p>מלון בפאטאיה. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20Pattaya%20Discovery%20Beach%20Hotel" target="_blank" rel="noopener">לבקשת הצעה ←</a></div><div class="card hotel"><span class="tag">ג'ומטיאן</span><h3>InterContinental Pattaya Resort</h3><p>מלון בפאטאיה. נשמח להציע לכם את האפשרות המתאימה לתאריכים ולתקציב שלכם.</p><a href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%9E%D7%9C%D7%95%D7%9F%20InterContinental%20Pattaya%20Resort" target="_blank" rel="noopener">לבקשת הצעה ←</a></div></div>
+  <p style="margin:0 0 22px;">ההמלצה הסופית נקבעת לפי התאריכים, התקציב ומספר הנוסעים. לבדיקת זמינות ומחירים לחצו על "לבדיקה והזמנה".</p>
+  <div class="card-grid"><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/pattaya.jpg')"></div><span class="tag">פאטאיה</span><h3>Amari Pattaya</h3></div><div class="body"><p>מלון בפאטאיה. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פאטאיה</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/pattaya.jpg')"></div><span class="tag">פאטאיה</span><h3>Centara Grand Mirage Beach Resort Pattaya</h3></div><div class="body"><p>מלון בפאטאיה. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פאטאיה</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/pattaya.jpg')"></div><span class="tag">פאטאיה</span><h3>Grande Centre Point Pattaya</h3></div><div class="body"><p>מלון בפאטאיה. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פאטאיה</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/pattaya.jpg')"></div><span class="tag">צפון פאטאיה</span><h3>OZO North Pattaya</h3></div><div class="body"><p>מלון בפאטאיה. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פאטאיה</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/pattaya.jpg')"></div><span class="tag">פאטאיה</span><h3>Pattaya Discovery Beach Hotel</h3></div><div class="body"><p>מלון בפאטאיה. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פאטאיה</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div><div class="card hotel-card"><div style="padding:0 26px 0"><div class="hotel-photo" style="background-image:url('../media/photos/pattaya.jpg')"></div><span class="tag">ג'ומטיאן</span><h3>InterContinental Pattaya Resort</h3></div><div class="body"><p>מלון בפאטאיה. מחירים ותנאים משתנים לפי תאריך.</p><p class="hotel-caption">תמונה: פאטאיה</p><a class="btn btn-sky" href="https://travel.beagent.online/he?fid=77472" target="_blank" rel="noopener">לבדיקה והזמנה</a></div></div></div>
 </div></section>
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <div class="faq"><details><summary>כמה זמן לוקח להגיע מבנגקוק לפאטאיה?</summary><p>בדרך כלל בין שעה וחצי לשעתיים, תלוי בתנועה ובאמצעי התחבורה.</p></details><details><summary>האם פאטאיה מתאימה למשפחות?</summary><p>כן, במיוחד באזור ג'ומטיאן, שיש בו חוף רגוע ומלונות משפחתיים.</p></details></div>
-</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>כמה זמן לוקח להגיע מבנגקוק לפאטאיה?</summary><p>בדרך כלל בין שעה וחצי לשעתיים, תלוי בתנועה ובאמצעי התחבורה.</p></details><details><summary>האם פאטאיה מתאימה למשפחות?</summary><p>כן, במיוחד באזור ג'ומטיאן, שיש בו חוף רגוע ומלונות משפחתיים.</p></details></div></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="cta">
     <h2>נבנה לכם את החופשה בפאטאיה</h2>
     <p>ספרו לנו כמה ימים, מי נוסע, ומה חשוב לכם. נחזור אליכם עם הצעה מותאמת.</p>
-    <a class="btn btn-orange" href="https://wa.me/972555635730?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%A6%D7%A2%D7%94%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94%20%D7%91%D7%A4%D7%90%D7%98%D7%90%D7%99%D7%94" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
+    <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
   </div>
 </div></section>
 </main>

@@ -35,12 +35,90 @@
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
-  <div class="card-grid">
-    <div class="card"><span class="tag">טלפון</span><h2><span dir="ltr">+972 55-563-5730</span></h2><p>זמינים בשעות הפעילות.</p></div>
-    <div class="card"><span class="tag">וואטסאפ</span><h2><span dir="ltr">+972 55-563-5730</span></h2><p>הדרך המהירה ביותר לקבל מענה.</p></div>
-    <div class="card"><span class="tag">אימייל</span><h2><span dir="ltr">eastandwestltd2021@gmail.com</span></h2><p>לשאלות ולמסמכים.</p></div>
+  <div class="lead-banner">
+    <div class="lb-text">
+      <span class="eyebrow">השאירו פרטים</span>
+      <h2>נחזור אליכם תוך 24 שעות</h2>
+      <p>ספרו לנו על הנסיעה שאתם חולמים עליה, ונבנה לכם הצעה מותאמת אישית, עם מלונות, טיסות וליווי לאורך כל הדרך.</p>
+    </div>
+    <form id="contact-lead" class="lb-form">
+      <div class="lb-row">
+        <input name="name" required placeholder="שם מלא" autocomplete="name">
+        <input name="phone" required placeholder="טלפון" autocomplete="tel" dir="ltr">
+        <input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr">
+      </div>
+      <div class="lb-row">
+        <select name="flight" aria-label="האם יש לכם טיסה?">
+          <option value="">האם יש לכם טיסה?</option>
+          <option>כן, יש כרטיסים</option>
+          <option>לא, עדיין לא</option>
+          <option>צריך גם לסגור טיסה</option>
+        </select>
+      </div>
+      <label class="lb-consent"><input type="checkbox" name="consent" required> מאשר/ת שימוש בפרטים ליצירת קשר בלבד.</label>
+      <button class="btn btn-orange lb-submit" type="submit">שלחו בוואטסאפ</button>
+    </form>
   </div>
-  <p style="margin-top:20px;"><strong>שעות פעילות:</strong> 08:00–18:00</p>
+  <script>
+    document.getElementById('contact-lead').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(this);
+      var msg = 'שלום, אני מעוניין/ת בהצעה.\n' +
+        'שם: ' + (f.get('name') || '') + '\n' +
+        'טלפון: ' + (f.get('phone') || '') + '\n' +
+        'מייל: ' + (f.get('email') || '') + '\n' +
+        'טיסה: ' + (f.get('flight') || 'לא צוין');
+      window.open('https://wa.me/972555635730?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+  <style>
+    .lead-banner{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;background:linear-gradient(135deg,#0B2545 0%,#13315C 55%,#1B6CA8 100%);color:#fff;border-radius:28px;padding:48px 44px;box-shadow:0 26px 60px rgba(11,37,69,.25);margin-bottom:40px}
+    .lb-text h2{color:#fff;font-size:34px;margin:6px 0 12px;line-height:1.2}
+    .lb-text p{color:#e6f0fb;font-size:17px;margin:0}
+    .lb-text .eyebrow{color:#7FE3D2}
+    .lb-form{display:flex;flex-direction:column;gap:14px}
+    .lb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .lb-form input,.lb-form select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#0B2545;font:inherit;font-size:16px}
+    .lb-form select{grid-column:1/-1}
+    .lb-form input:focus,.lb-form select:focus{outline:3px solid #7FE3D2;outline-offset:2px}
+    .lb-consent{font-size:14px;color:#dbe7f5;display:flex;gap:8px;align-items:flex-start}
+    .lb-submit{width:100%;text-align:center;font-size:18px;padding:16px}
+    @media (max-width:860px){.lead-banner{grid-template-columns:1fr;padding:32px 22px}.lb-row{grid-template-columns:1fr}}
+  </style>
+  <div class="contact-banners">
+    <a class="contact-banner wa-banner" href="https://wa.me/972555635730" target="_blank" rel="noopener">
+      <span class="cb-label">וואטסאפ</span>
+      <span class="cb-title">שלחו הודעה</span>
+      <span class="cb-sub">הדרך המהירה ביותר לקבל מענה</span>
+      <span class="cb-go">לפתיחת שיחה ←</span>
+    </a>
+    <a class="contact-banner call-banner" href="tel:+972555635730">
+      <span class="cb-label">טלפון</span>
+      <span class="cb-title">התקשרו עכשיו</span>
+      <span class="cb-sub">זמינים בשעות הפעילות</span>
+      <span class="cb-go">לחיוג ←</span>
+    </a>
+    <a class="contact-banner mail-banner" href="mailto:eastandwestltd2021@gmail.com">
+      <span class="cb-label">אימייל</span>
+      <span class="cb-title">כתבו לנו</span>
+      <span class="cb-sub">לשאלות, הצעות ומסמכים</span>
+      <span class="cb-go">לשליחת מייל ←</span>
+    </a>
+  </div>
+  <p style="margin-top:24px; text-align:center;"><strong>שעות פעילות:</strong> 08:00–18:00</p>
+  <style>
+    .contact-banners{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .contact-banner{display:flex;flex-direction:column;gap:8px;padding:34px 28px;border-radius:20px;text-decoration:none;color:#fff;min-height:220px;box-shadow:0 18px 40px rgba(11,37,69,.18);transition:transform .2s,box-shadow .2s}
+    .contact-banner:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(11,37,69,.26)}
+    .wa-banner{background:linear-gradient(135deg,#128C7E,#25D366)}
+    .call-banner{background:linear-gradient(135deg,#0B2545,#13315C)}
+    .mail-banner{background:linear-gradient(135deg,#1B6CA8,#2AA8C4)}
+    .cb-label{font-size:13px;letter-spacing:.12em;opacity:.85;font-weight:700}
+    .cb-title{font-size:28px;font-weight:900;line-height:1.2}
+    .cb-sub{font-size:16px;opacity:.9}
+    .cb-go{margin-top:auto;font-weight:700;font-size:16px;background:rgba(255,255,255,.18);align-self:flex-start;padding:10px 18px;border-radius:999px}
+    @media (max-width:760px){.contact-banners{grid-template-columns:1fr}.contact-banner{min-height:0}}
+  </style>
 </div></section>
 </main>
 
