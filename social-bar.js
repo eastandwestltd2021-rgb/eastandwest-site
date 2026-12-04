@@ -1,27 +1,22 @@
-/* East & West: top contact and social bar, shown above the header on every page.
-   Links: Facebook, Instagram, TikTok, WhatsApp, phone and email. Decorative icons are aria-hidden;
-   each link has a visible label or an aria-label. */
+/* East & West: social and contact icons placed in the header row, beside the quote button.
+   Brand-coloured round icons, one uniform size, one line. Each link has an aria-label.
+   Facebook, Instagram, TikTok, WhatsApp, phone and email. */
 (function () {
-  if (document.querySelector('.social-bar')) return;
+  if (document.querySelector('.sb-inline')) return;
 
   var css = [
-    '.social-bar{background:#06192b;color:#fff;font-family:Heebo,Arial,sans-serif;border-bottom:1px solid #ffffff1f;position:relative;z-index:60;}',
-    '.social-bar .sb-wrap{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}',
-    '.social-bar .sb-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}',
-    '.social-bar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:999px;transition:transform .2s,background .2s;}',
-    '.social-bar a:hover{transform:translateY(-2px);}',
-    '.social-bar .sb-icon{width:38px;height:38px;border:1px solid #ffffff33;background:#ffffff14;}',
-    '.social-bar .sb-icon:hover{background:#7ee3df;color:#06192b;border-color:#7ee3df;}',
-    '.social-bar .sb-icon svg{width:18px;height:18px;fill:currentColor;}',
-    '.social-bar .sb-pill{padding:9px 16px;background:#ffffff14;border:1px solid #ffffff33;}',
-    '.social-bar .sb-pill:hover{background:#7ee3df;color:#06192b;border-color:#7ee3df;}',
-    '.social-bar .sb-pill svg,.social-bar .sb-wa svg,.social-bar .sb-call svg{width:18px;height:18px;fill:currentColor;}',
-    '.social-bar .sb-wa{padding:9px 18px;background:#25D366;color:#06192b;}',
-    '.social-bar .sb-wa:hover{background:#3ee07b;}',
-    '.social-bar .sb-call{padding:9px 18px;background:#ffc19b;color:#071e35;}',
-    '.social-bar .sb-call:hover{background:#ffd6b8;}',
-    '.social-bar .sb-text{font-size:14px;color:#c5d6e3;}',
-    '@media (max-width:760px){.social-bar .sb-wrap{justify-content:center;padding:10px 12px;}.social-bar .sb-text{display:none;}}'
+    '.sb-inline{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;}',
+    '.sb-inline a{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:0 0 40px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 16px -8px rgba(0,0,0,.6);}',
+    '.sb-inline a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(0,0,0,.7);}',
+    '.sb-inline svg{width:20px;height:20px;fill:#fff;}',
+    '.sb-inline .sb-fb{background:#1877F2;}',
+    '.sb-inline .sb-ig{background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#8134AF);}',
+    '.sb-inline .sb-tt{background:#010101;box-shadow:0 0 0 1px #25F4EE inset,0 0 0 2px #FE2C55 inset,0 6px 16px -8px rgba(0,0,0,.6);}',
+    '.sb-inline .sb-wa{background:#25D366;}',
+    '.sb-inline .sb-ph{background:#087E8B;}',
+    '.sb-inline .sb-ml{background:#FFC19B;}',
+    '.sb-inline .sb-ml svg{fill:#071E35;}',
+    '@media (max-width:1100px){.sb-inline{display:none;}}'
   ].join('');
 
   var I = {
@@ -33,28 +28,20 @@
     ml: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L20 8V7l-8 5-8-5v1z"/></svg>'
   };
 
-  var html = '<div class="sb-wrap">' +
-    '<div class="sb-links">' +
-      '<a class="sb-icon" href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener" aria-label="פייסבוק">' + I.fb + '</a>' +
-      '<a class="sb-icon" href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener" aria-label="אינסטגרם">' + I.ig + '</a>' +
-      '<a class="sb-icon" href="https://www.tiktok.com/@eastandwestltd" target="_blank" rel="noopener" aria-label="טיקטוק">' + I.tt + '</a>' +
-      '<a class="sb-wa" href="https://wa.me/972555635730" target="_blank" rel="noopener">' + I.wa + '<span>וואטסאפ</span></a>' +
-    '</div>' +
-    '<div class="sb-links">' +
-      '<span class="sb-text">שעות פעילות 08:00–18:00</span>' +
-      '<a class="sb-pill" href="mailto:eastandwestltd2021@gmail.com">' + I.ml + '<span>מייל</span></a>' +
-      '<a class="sb-call" href="tel:+972555635730">' + I.ph + '<span dir="ltr">055-563-5730</span></a>' +
-    '</div>' +
-  '</div>';
+  var group = document.createElement('div');
+  group.className = 'sb-inline';
+  group.innerHTML =
+    '<a class="sb-fb" href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener" aria-label="פייסבוק">' + I.fb + '</a>' +
+    '<a class="sb-ig" href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener" aria-label="אינסטגרם">' + I.ig + '</a>' +
+    '<a class="sb-tt" href="https://www.tiktok.com/@eastandwestltd" target="_blank" rel="noopener" aria-label="טיקטוק">' + I.tt + '</a>' +
+    '<a class="sb-wa" href="https://wa.me/972555635730" target="_blank" rel="noopener" aria-label="וואטסאפ">' + I.wa + '</a>' +
+    '<a class="sb-ph" href="tel:+972555635730" aria-label="התקשרו 055-563-5730">' + I.ph + '</a>' +
+    '<a class="sb-ml" href="mailto:eastandwestltd2021@gmail.com" aria-label="שליחת מייל">' + I.ml + '</a>';
 
   var style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
 
-  var bar = document.createElement('div');
-  bar.className = 'social-bar';
-  bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'קישורים לרשתות ויצירת קשר');
-  bar.innerHTML = html;
-  document.body.insertBefore(bar, document.body.firstChild);
+  var wrap = document.querySelector('header .wrap');
+  if (wrap) wrap.appendChild(group);
 })();
