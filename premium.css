@@ -15,3 +15,6 @@ body{font-family:Heebo,Arial,sans-serif!important;background:#fff!important;colo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 .ew-page-nav a{margin:0!important;text-decoration:none!important}.ew-page-nav a:hover{color:#087e8b!important}
+
+@media(max-width:960px){body header .menu-toggle{inset-inline-start:auto!important;inset-inline-end:30px!important;left:30px!important;right:auto!important;top:23px!important}}
+@media(max-width:700px){body header .menu-toggle{inset-inline-end:20px!important;left:20px!important;right:auto!important;top:17px!important}}
