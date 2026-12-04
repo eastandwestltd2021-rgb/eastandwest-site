@@ -35,9 +35,7 @@
     '<a class="sb-fb" href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener" aria-label="פייסבוק">' + I.fb + '</a>' +
     '<a class="sb-ig" href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener" aria-label="אינסטגרם">' + I.ig + '</a>' +
     '<a class="sb-tt" href="https://www.tiktok.com/@eastandwestltd" target="_blank" rel="noopener" aria-label="טיקטוק">' + I.tt + '</a>' +
-    '<a class="sb-wa" href="https://wa.me/972555635730" target="_blank" rel="noopener" aria-label="וואטסאפ">' + I.wa + '</a>' +
-    '<a class="sb-ph" href="tel:+972555635730" aria-label="התקשרו 055-563-5730">' + I.ph + '</a>' +
-    '<a class="sb-ml" href="mailto:eastandwestltd2021@gmail.com" aria-label="שליחת מייל">' + I.ml + '</a>';
+    '<a class="sb-wa" href="https://wa.me/972555635730" target="_blank" rel="noopener" aria-label="וואטסאפ">' + I.wa + '</a>';
 
   var style = document.createElement('style');
   style.textContent = css;
