@@ -246,15 +246,6 @@
     .hero-v2-bg{position:absolute;inset:0;z-index:-2;background:url('media/photos/krabi.jpg') center 40%/cover no-repeat;animation:heroZoom 26s ease-in-out infinite alternate}
     .hero-v2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,37,69,.78) 0%,rgba(11,37,69,.5) 42%,rgba(11,37,69,.12) 100%)}
     @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
-    .hero-plane{position:absolute;top:8%;left:0;width:min(900px,100%);height:auto;z-index:0;pointer-events:none;opacity:0}
-    .hero-plane .plane-trail{stroke-dasharray:1200;stroke-dashoffset:1200;animation:trailDraw 2.8s ease-out .4s forwards,trailFade 1.2s ease-in 4.4s forwards}
-    .hero-plane .plane-body{transform-origin:0 0;offset-path:none;animation:planeFly 3s ease-in-out .3s forwards,planeFade 1s ease-in 4.6s forwards}
-    .hero-plane{animation:planeShow .3s linear .2s forwards}
-    @keyframes planeShow{to{opacity:1}}
-    @keyframes trailDraw{to{stroke-dashoffset:0}}
-    @keyframes trailFade{to{opacity:0}}
-    @keyframes planeFly{from{transform:translate(900px,40px)}to{transform:translate(0,210px)}}
-    @keyframes planeFade{to{opacity:0}}
     .hero-v2-inner{position:relative;z-index:2;padding:110px 0 90px;max-width:1100px}
     .hero-eyebrow{color:#F4A97A!important;font-weight:900;letter-spacing:.04em;font-size:16px;text-shadow:0 0 14px rgba(244,169,122,.4)}
     .hero-title{margin:14px 0 14px;font-size:clamp(40px,6vw,76px);line-height:1.12;font-weight:900;color:#fff!important}
@@ -267,8 +258,8 @@
     .hero-btn:hover{transform:translateY(-3px)}
     .hero-btn.primary{background:linear-gradient(135deg,#F4A97A,#E0814E);color:#0B2545;box-shadow:0 14px 32px -10px rgba(244,169,122,.7),0 0 22px rgba(244,169,122,.35)}
     .hero-btn.ghost{color:#fff!important;border:2px solid #7FE3D2;background:rgba(11,37,69,.35);box-shadow:0 0 18px rgba(127,227,210,.35)}
-    @media (max-width:760px){.hero-v2{min-height:82vh;text-align:center;justify-content:center}.hero-v2::before{background:linear-gradient(0deg,rgba(11,37,69,.95) 0%,rgba(11,37,69,.7) 60%,rgba(11,37,69,.45) 100%)}.hero-v2-inner{padding:90px 0 70px}.hero-sub{margin-inline:auto}.hero-cta{justify-content:center}.hero-btn{width:100%;max-width:340px;text-align:center}.hero-plane{top:4%;opacity:.6}}
-    @media (prefers-reduced-motion:reduce){.hero-v2-bg{animation:none}.hero-plane{display:none}}
+    @media (max-width:760px){.hero-v2{min-height:82vh;text-align:center;justify-content:center}.hero-v2::before{background:linear-gradient(0deg,rgba(11,37,69,.95) 0%,rgba(11,37,69,.7) 60%,rgba(11,37,69,.45) 100%)}.hero-v2-inner{padding:90px 0 70px}.hero-sub{margin-inline:auto}.hero-cta{justify-content:center}.hero-btn{width:100%;max-width:340px;text-align:center}}
+    @media (prefers-reduced-motion:reduce){.hero-v2-bg{animation:none}}
   </style>
 </head>
 <body>
@@ -299,11 +290,6 @@
 
   <section class="hero-v2" aria-labelledby="hero-title">
     <div class="hero-v2-bg" aria-hidden="true"></div>
-    <svg class="hero-plane" viewBox="0 0 900 300" aria-hidden="true" focusable="false">
-      <path class="plane-trail" d="M 900 40 C 700 140, 520 120, 380 170 S 120 230, 0 210" fill="none" stroke="url(#trailGrad)" stroke-width="3" stroke-linecap="round"/>
-      <defs><linearGradient id="trailGrad" x1="0" x2="1"><stop offset="0" stop-color="#F4A97A" stop-opacity="0"/><stop offset=".6" stop-color="#7FE3D2" stop-opacity=".9"/><stop offset="1" stop-color="#7FE3D2" stop-opacity="0"/></linearGradient></defs>
-      <g class="plane-body"><g transform="translate(0 0) rotate(-14) scale(2.2)"><path d="M0,-9 L2.2,-2.5 L15,2.5 L15,5.2 L2.2,3.2 L1.2,9.5 L5.2,12 L5.2,13.6 L0,12.6 L-5.2,13.6 L-5.2,12 L-1.2,9.5 L-2.2,3.2 L-15,5.2 L-15,2.5 L-2.2,-2.5 Z" fill="#fff"/></g></g>
-    </svg>
     <div class="wrap hero-v2-inner">
       <img class="hero-logo-main" src="logo.webp" alt="East and West">
       <span class="eyebrow hero-eyebrow">מזרח ומערב · חופשות בהתאמה אישית</span>
