@@ -68,7 +68,6 @@ p { color: var(--muted); margin: 0 0 14px; }
 .region .body p { margin: 0; font-size: 15px; }
 .region .go { display: inline-block; margin-top: 12px; color: #1D7E9A; font-weight: 800; }
 
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%231D9DBC' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M26 52 H150 V72 A10 10 0 0 0 150 92 V112 H26 V92 A10 10 0 0 0 26 72 Z'/%3E%3Cpath d='M112 52 V112' stroke-dasharray='4 8'/%3E%3Cpath d='M160 150 L200 138 L188 128 L182 110 L176 116 L162 110 L154 120 L166 126 L156 134 Z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 240px 240px; }
 footer { background: #0B2545; color: #C9DCEB; padding: 40px 0 46px; font-size: 14px; margin-top: 40px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
 footer img { height: 42px; width: auto; filter: brightness(0) invert(1); opacity: .9; }
