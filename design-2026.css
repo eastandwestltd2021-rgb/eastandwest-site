@@ -57,14 +57,19 @@ header {
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--hair) !important;
 }
-header .wrap { height: 80px; }
-nav a { font-size: 15px; font-weight: 600; color: var(--ink); margin-inline-start: 26px; }
+header .wrap { height: 80px; flex-wrap: nowrap; }
+header .brand img { height: 46px; width: auto; }
+nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 2px; }
+nav a { font-size: 14px; font-weight: 600; color: var(--ink); margin-inline-start: 0; padding: 8px 9px; white-space: nowrap; border-radius: 999px; }
+nav a:hover { background: var(--sand); }
+@media (max-width: 1180px) { nav a { font-size: 13px; padding: 7px 6px; } }
 nav a:hover { color: var(--terracotta); }
 
 /* Buttons: pill, confident, no glow */
 .btn { border-radius: 999px; padding: 14px 28px; font-weight: 800; letter-spacing: .005em; transition: transform .2s, background .2s, color .2s; }
 .btn:hover { transform: translateY(-1px); }
-.btn-sky { background: var(--ink); color: #fff; box-shadow: none; }
+.btn-sky, .btn-sky:hover, .btn-orange, .btn-orange:hover { color: #fff !important; }
+.btn-sky { background: var(--ink); box-shadow: none; }
 .btn-sky:hover { background: var(--ink-2); }
 .btn-orange { background: var(--terracotta); color: #fff; }
 .btn-orange:hover { background: #9A4218; }
