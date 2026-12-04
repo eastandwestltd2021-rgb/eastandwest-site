@@ -348,6 +348,16 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
 #hotel-search [hidden]{display:none!important}
 @media(max-width:960px){#hotel-search .hotel-search-form{grid-template-columns:1fr 1fr}#hotel-search .hotel-destination{grid-column:1/-1;border-bottom:1px solid #e5e5df}#hotel-search .hotel-departure{border-left:0}#hotel-search .hotel-guests{border-top:1px solid #e5e5df}#hotel-search .hotel-search-submit{margin:10px}#hotel-search .hotel-guests-panel{inset-inline-start:0;inset-inline-end:auto}}
 @media(max-width:560px){body.ew-home #hotel-search{padding:30px 0}#hotel-search .hotel-search-head{display:block;margin-bottom:18px}#hotel-search h2{font-size:26px}#hotel-search .hotel-search-head a{display:inline-block;margin-top:12px}#hotel-search .hotel-field,#hotel-search summary{padding:14px}#hotel-search input,#hotel-search select,#hotel-search .hotel-guest-summary{font-size:15px}#hotel-search input[type=date]{font-size:14px}#hotel-search .hotel-guests-panel{position:static;width:auto;max-width:none;border:0;border-top:1px solid #e5e5df;box-shadow:none;max-height:none;padding:14px}#hotel-search .hotel-guests[open]{grid-column:1/-1;border-left:0}#hotel-search .hotel-guests[open]+button{grid-column:1/-1}#hotel-search .hotel-search-submit{padding:14px 12px}}
+
+#hotel-search .hotel-inline-results{margin-top:28px;background:white;border:1px solid #d8d8cf;border-radius:4px;overflow:hidden;scroll-margin-top:100px}
+#hotel-search .hotel-results-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px;border-bottom:1px solid #d8d8cf}
+#hotel-search .hotel-results-toolbar h3{font:700 20px Heebo,Arial,sans-serif;margin:0 0 5px;color:#123b47}
+#hotel-search .hotel-results-toolbar p{font-size:13px}
+#hotel-search .hotel-results-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#hotel-search #hotel-results-close{background:#f3f3ee;border:1px solid #d8d8cf;padding:9px 12px;border-radius:2px;color:#123b47;font-size:14px}
+#hotel-search #hotel-results-frame{display:block;width:100%;height:1000px;border:0;background:white}
+@media(max-width:600px){#hotel-search .hotel-results-toolbar{display:block;padding:16px}#hotel-search .hotel-results-actions{margin-top:14px;gap:14px}#hotel-search #hotel-results-frame{height:850px}}
+
 </style>
 </head>
 <body>
@@ -398,7 +408,8 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
         <details class="hotel-guests" id="hotel-guests"><summary><span class="hotel-field-label">חדרים ואורחים</span><span class="hotel-guest-summary" id="hotel-guest-summary">חדר אחד · 2 מבוגרים ⌄</span></summary><div class="hotel-guests-panel"><label for="hotel-room-count">מספר חדרים<select id="hotel-room-count"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label><div id="hotel-room-fields"></div><button class="hotel-guests-done" type="button">שמירת ההרכב</button></div></details>
         <button class="hotel-search-submit" type="submit">חיפוש מלונות</button>
       </form>
-      <p class="hotel-search-note">התוצאות וההזמנה נפתחות ב־Travelor, דרך הקישור של East and West.</p>
+      <div id="hotel-inline-results" class="hotel-inline-results" hidden aria-labelledby="hotel-results-title"><div class="hotel-results-toolbar"><div><h3 id="hotel-results-title" tabindex="-1">תוצאות חיפוש המלונות</h3><p id="hotel-results-status" role="status">טוען את מנוע המלונות…</p></div><div class="hotel-results-actions"><a id="hotel-results-external" href="https://www.travelor.com/he?fid=77472" target="_blank" rel="noopener">פתיחה בחלון נפרד</a><button type="button" id="hotel-results-close">סגירת התוצאות</button></div></div><iframe id="hotel-results-frame" name="hotel-results-frame" title="תוצאות מלונות ומחירים באמצעות Travelor" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="hotel-search-note">תוצאות המלונות מוצגות כאן באמצעות Travelor. בחירת חדר וההזמנה נפתחות בחלון נפרד.</p>
       <noscript><p><a href="https://www.travelor.com/he?fid=77472">פתיחת מנוע חיפוש המלונות</a></p></noscript>
     </div>
   </section>
@@ -628,7 +639,8 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
   guests.querySelector('.hotel-guests-done').addEventListener('click',function(){var invalid=fields.querySelector(':invalid');if(invalid){invalid.reportValidity();return}guests.open=false;guests.querySelector('summary').focus()});
   document.addEventListener('click',function(e){if(!guests.contains(e.target))guests.open=false});
   guests.addEventListener('keydown',function(e){if(e.key==='Escape'){guests.open=false;guests.querySelector('summary').focus()}});
-  form.addEventListener('submit',function(e){e.preventDefault();dates();if(!form.reportValidity())return;var place=places[Number(document.getElementById('hotel-destination').value)];if(!place)return;var composition=rooms.slice(0,Number(roomCount.value)).map(function(r){return Array(r.adults).fill('a').concat(r.ages).join(',')}).join('|');var url=new URL('https://www.travelor.com/he/hotels/place/'+place.id+'/results');url.search=new URLSearchParams({fid:'77472',check_in:checkin.value,check_out:checkout.value,guests:composition,country:'IL',currency:'ILS',radius:'50000',latitude:place.lat,longitude:place.lng}).toString();window.location.assign(url.href)});
+  form.addEventListener('submit',function(e){e.preventDefault();dates();if(!form.reportValidity())return;var place=places[Number(document.getElementById('hotel-destination').value)];if(!place)return;var composition=rooms.slice(0,Number(roomCount.value)).map(function(r){return Array(r.adults).fill('a').concat(r.ages).join(',')}).join('|');var url=new URL('https://www.travelor.com/he/hotels/place/'+place.id+'/results');url.search=new URLSearchParams({fid:'77472',check_in:checkin.value,check_out:checkout.value,guests:composition,country:'IL',currency:'ILS',radius:'50000',latitude:place.lat,longitude:place.lng}).toString();var panel=document.getElementById('hotel-inline-results'),frame=document.getElementById('hotel-results-frame'),status=document.getElementById('hotel-results-status');document.getElementById('hotel-results-external').href=url.href;panel.hidden=false;status.textContent='טוען מלונות ומחירים…';frame.onload=function(){status.textContent='התוצאות מוצגות באמצעות Travelor. בחירת חדר והזמנה נפתחות בחלון נפרד.'};frame.src=url.href;document.getElementById('hotel-results-title').focus({preventScroll:true});panel.scrollIntoView({behavior:'smooth',block:'start'})});
+  document.getElementById('hotel-results-close').addEventListener('click',function(){document.getElementById('hotel-inline-results').hidden=true;document.getElementById('hotel-results-frame').removeAttribute('src');document.querySelector('.hotel-search-submit').focus()});
   render();form.hidden=false;
 })();
 </script>
