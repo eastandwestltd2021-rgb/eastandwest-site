@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2545"/><stop offset="1" stop-color="#1B6CA8"/></linearGradient>
+<clipPath id="c"><circle cx="200" cy="200" r="150"/></clipPath></defs>
+<circle cx="200" cy="200" r="190" fill="none" stroke="#0B2545" stroke-width="8"/>
+<circle cx="200" cy="200" r="172" fill="none" stroke="#0B2545" stroke-width="1.5" opacity=".6"/>
+<circle cx="200" cy="200" r="150" fill="url(#sky)"/>
+<g clip-path="url(#c)">
+  <circle cx="200" cy="262" r="92" fill="#F4A97A" opacity=".95"/>
+  <rect x="40" y="262" width="320" height="120" fill="#2AA8C4" opacity=".85"/>
+  <path d="M40 300 Q120 280 200 300 T360 300" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".7"/>
+</g>
+<path d="M92 230 Q200 110 312 170" fill="none" stroke="#F4A97A" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+<g transform="translate(262 138) rotate(-24) scale(1.6)"><path d="M0,-9 L2.2,-2.5 L15,2.5 L15,5.2 L2.2,3.2 L1.2,9.5 L5.2,12 L5.2,13.6 L0,12.6 L-5.2,13.6 L-5.2,12 L-1.2,9.5 L-2.2,3.2 L-15,5.2 L-15,2.5 L-2.2,-2.5 Z" fill="#FFFFFF"/></g>
+<text x="200" y="326" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="3" fill="#0B2545">EAST AND WEST</text>
+<path d="M90 336 L310 336" stroke="#F4A97A" stroke-width="2"/>
+<rect x="0" y="0" width="0" height="0" fill="None"/></svg>
