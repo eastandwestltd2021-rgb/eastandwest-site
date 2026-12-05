@@ -359,6 +359,7 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
 @media(max-width:600px){#hotel-search .hotel-results-toolbar{display:block;padding:16px}#hotel-search .hotel-results-actions{margin-top:14px;gap:14px}#hotel-search #hotel-results-frame{height:850px}}
 
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700;800&amp;family=Noto+Sans+Hebrew:wght@400;500;600;700&amp;display=swap">
 </head>
 <body>
 <video class="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="logo.webp">
@@ -420,17 +421,17 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
       <div class="lead-overlay" aria-hidden="true"></div>
       <div class="lead-inner">
         <h2 id="plan-title">תכננו לי את החופשה</h2>
-        <p>השאירו פרטים ונחזור אליכם עם הצעה מותאמת אישית, תוך 24 שעות.</p>
+        <p>מלאו את הפרטים והמשיכו לוואטסאפ לשליחת הבקשה. נחזור עם הצעה שמתאימה לכם.</p>
         <form id="lead" class="lb-form">
           <div class="lb-row">
-            <input name="name" required placeholder="שם מלא" autocomplete="name" aria-label="שם מלא">
-            <input name="phone" type="tel" required placeholder="טלפון" autocomplete="tel" dir="ltr" aria-label="טלפון">
-            <input name="destination" placeholder="יעד (למשל: תאילנד)" aria-label="יעד">
+            <label class="lb-field"><span>שם מלא</span><input name="name" required placeholder="שם מלא" autocomplete="name" aria-label="שם מלא"></label>
+            <label class="lb-field"><span>מספר טלפון</span><input name="phone" type="tel" inputmode="tel" minlength="8" maxlength="24" required placeholder="טלפון" autocomplete="tel" dir="ltr" aria-label="טלפון"></label>
+            <label class="lb-field"><span>היעד שלכם</span><input name="destination" placeholder="יעד (למשל: תאילנד)" aria-label="יעד"></label>
           </div>
           <div class="lb-row">
-            <input name="travelers" placeholder="כמה תהיו? (למשל: 2 מבוגרים)" aria-label="כמה תהיו">
-            <input name="date" placeholder="תאריך יציאה (למשל: יוני 2027)" aria-label="תאריך יציאה">
-            <input name="notes" placeholder="כל פרט נוסף שחשוב לכם" aria-label="פרט נוסף">
+            <label class="lb-field"><span>הרכב הנוסעים</span><input name="travelers" placeholder="כמה תהיו? (למשל: 2 מבוגרים)" aria-label="כמה תהיו"></label>
+            <label class="lb-field"><span>מתי תרצו לטוס?</span><input name="date" placeholder="תאריך יציאה (למשל: יוני 2027)" aria-label="תאריך יציאה"></label>
+            <label class="lb-field"><span>מה עוד חשוב לכם?</span><input name="notes" placeholder="כל פרט נוסף שחשוב לכם" aria-label="פרט נוסף"></label>
           </div>
           <div class="seg" role="radiogroup" aria-label="האם יש טיסה">
             <span class="seg-title">האם יש לכם טיסה?</span>
@@ -439,7 +440,7 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
             <input type="radio" id="flight-there" name="flight" value="כבר בתאילנד"><label for="flight-there">כבר בתאילנד</label>
           </div>
           <label class="lb-consent"><input type="checkbox" name="consent" required> מאשר/ת שימוש בפרטים ליצירת קשר בלבד.</label>
-          <button class="lb-submit" type="submit">שלחו את הפרטים</button>
+          <button class="lb-submit" type="submit">המשך לוואטסאפ</button>
         </form>
       </div>
     </div>
@@ -605,9 +606,10 @@ body.ew-home #hotel-search{position:relative;z-index:5;background:#f5f3ee;paddin
       'יעד: ' + (f.get('destination') || ''),
       'מספר נוסעים: ' + (f.get('travelers') || ''),
       'תאריך: ' + (f.get('date') || ''),
+      'מצב טיסה: ' + (f.get('flight') || 'לא צוין'),
       'פרטים נוספים: ' + (f.get('notes') || '')
     ];
-    window.open('https://wa.me/972555635730?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    window.open('https://wa.me/972555635730?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 </script>
 
