@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0B2545">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700;800&amp;family=Noto+Sans+Hebrew:wght@400;500;600;700&amp;display=swap">
 </head>
 <body>
 <header><div class="wrap"><a href="index.html"><img src="logo.webp" alt="East and West"></a>
@@ -28,7 +29,7 @@
     <p class="lead">ספרו לנו על החופשה שאתם רוצים, ונחזור אליכם בהקדם.</p>
     <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
       <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
-      <a class="btn btn-outline" href="index.html#plan">השאירו פרטים</a>
+      <a class="btn btn-outline" href="#contact-lead">השאירו פרטים</a>
     </div>
   </div>
   <div class="hero-panel p-navy"><div class="big">שלום</div><div class="small">אנחנו כאן לכל שאלה</div></div>
@@ -37,12 +38,12 @@
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="lead-banner">
     <h2>תנו לנו לתכנן עבורכם את החופשה</h2>
-    <p>השאירו פרטים ונחזור אליכם עם הצעה מותאמת אישית, תוך 24 שעות.</p>
+    <p>מלאו את הפרטים והמשיכו לוואטסאפ לשליחת הבקשה. נחזור עם הצעה שמתאימה לכם.</p>
     <form id="contact-lead" class="lb-form">
       <div class="lb-row">
-        <input name="name" required placeholder="שם מלא" autocomplete="name" aria-label="שם מלא">
-        <input name="phone" required placeholder="טלפון" autocomplete="tel" dir="ltr" aria-label="טלפון">
-        <input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr" aria-label="מייל">
+        <label class="lb-field"><span>שם מלא</span><input name="name" required placeholder="שם מלא" autocomplete="name" aria-label="שם מלא"></label>
+        <label class="lb-field"><span>מספר טלפון</span><input name="phone" type="tel" inputmode="tel" minlength="8" maxlength="24" required placeholder="טלפון" autocomplete="tel" dir="ltr" aria-label="טלפון"></label>
+        <label class="lb-field"><span>כתובת מייל — לא חובה</span><input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr" aria-label="מייל"></label>
       </div>
       <fieldset class="lb-flight">
         <legend>האם כבר סגרתם טיסה?</legend>
@@ -51,7 +52,7 @@
         <label><input type="radio" name="flight" value="צריך גם לסגור טיסה"> צריך גם לסגור טיסה</label>
       </fieldset>
       <label class="lb-consent"><input type="checkbox" name="consent" required> מאשר/ת שימוש בפרטים ליצירת קשר בלבד.</label>
-      <button class="lb-submit" type="submit">שליחה</button>
+      <button class="lb-submit" type="submit">המשך לוואטסאפ</button>
     </form>
   </div>
   <script>
