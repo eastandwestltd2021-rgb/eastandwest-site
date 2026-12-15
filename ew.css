@@ -151,9 +151,12 @@ p{max-width:38em}
 .mosaic .tile:nth-child(10n+1),.mosaic .tile:nth-child(10n+7){grid-column:span 7}
 .mosaic .tile:nth-child(10n+2),.mosaic .tile:nth-child(10n+6){grid-column:span 5}
 .mosaic.trio .tile:nth-child(n){grid-column:span 4;min-height:400px}
+.mosaic.quad .tile:nth-child(n){grid-column:span 3;min-height:380px}
+.mosaic.quad .tile-name{font-size:clamp(38px,3.4vw,52px)}
 .mosaic.six .tile:nth-child(6){grid-column:span 12;min-height:340px}
-@media (max-width:900px){.mosaic.trio .tile:nth-child(n){grid-column:span 12;min-height:300px}}
-@media (max-width:900px){.mosaic:not(.trio) .tile,.mosaic:not(.trio) .tile:nth-child(n),.mosaic.six .tile:nth-child(n){grid-column:span 6;min-height:360px}.mosaic:not(.trio) .tile:nth-child(5n+1){grid-column:span 12}}
+@media (max-width:900px){.mosaic.trio .tile:nth-child(n){grid-column:span 12;min-height:300px}.mosaic.quad .tile:nth-child(n){grid-column:span 6;min-height:300px}}
+@media (max-width:560px){.mosaic.quad .tile:nth-child(n){grid-column:span 12}}
+@media (max-width:900px){.mosaic:not(.trio):not(.quad) .tile,.mosaic:not(.trio):not(.quad) .tile:nth-child(n),.mosaic.six .tile:nth-child(n){grid-column:span 6;min-height:360px}.mosaic:not(.trio):not(.quad) .tile:nth-child(5n+1){grid-column:span 12}}
 @media (max-width:560px){.mosaic .tile,.mosaic .tile:nth-child(n),.mosaic.six .tile:nth-child(n){grid-column:span 12;min-height:320px}}
 
 /* ---------- split: copy + picture ---------- */
