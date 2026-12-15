@@ -2,11 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>צור קשר | East & West</title>
-<meta name="description" content="דרכי יצירת קשר עם East & West: טלפון, וואטסאפ ואימייל. שעות פעילות 08:00–18:00.">
+<title>צור קשר | East &amp; West</title>
+<meta name="description" content="דרכי יצירת קשר עם East &amp; West: טלפון, וואטסאפ ואימייל. שעות פעילות 08:00–18:00.">
 <link rel="canonical" href="https://www.eastandwestltd2021.top/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="East &amp; West">
@@ -16,42 +14,56 @@
 <meta property="og:url" content="https://www.eastandwestltd2021.top/contact.html">
 <meta property="og:image" content="https://www.eastandwestltd2021.top/media/photos/phuket-aerial-coast.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="destinations/dest.css">
+<meta name="theme-color" content="#08272E">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0B2545">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700;800&amp;family=Noto+Sans+Hebrew:wght@400;500;600;700&amp;display=swap">
+<link rel="preload" href="fonts/karantina-hebrew-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/assistant-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/photos/hua-hin.jpg" fetchpriority="high">
+<link rel="stylesheet" href="ew.css">
 </head>
 <body>
-<header><div class="wrap"><a href="index.html"><img src="logo.webp" alt="East and West"></a>
-<nav><a href="destinations/">יעדים בתאילנד</a><a href="destinations/europe.html">יעדים באירופה</a><a href="services.html">טיולים וחבילות</a><a href="why.html">למה אנחנו</a><a href="how.html">איך זה עובד</a><a href="contact.html">צור קשר</a><a href="destinations/agents.html">דרושים</a></nav>
-</div><button class="menu-toggle" type="button" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="East and West, לדף הבית"><img src="logo-120.webp" alt="" width="52" height="52"><span>EAST AND WEST</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="תפריט ראשי"><a href="destinations/">יעדים בתאילנד</a><a href="destinations/europe.html">יעדים באירופה</a><a href="services.html">טיולים וחבילות</a><a href="why.html">למה אנחנו</a><a href="contact.html" aria-current="page">צור קשר</a><a href="destinations/agents.html">דרושים</a></nav>
+    <a class="btn btn-gold head-cta" href="https://wa.me/972555635730" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a>
+    <button class="burger" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  </div>
 </header>
-
-<main>
-<div class="wrap crumbs"><a href="index.html">דף הבית</a> / צור קשר</div>
-<section class="dest-hero"><div class="wrap">
-  <div>
-    <span class="eyebrow">צור קשר</span>
-    <h1>נשמח לשמוע מכם</h1>
+<main id="main">
+<section class="hero is-mid">
+  <div class="hero-media"><img src="media/photos/hua-hin.jpg" alt="חוף שקט עם מים צלולים בתאילנד" fetchpriority="high"></div>
+  <div class="wrap hero-body">
+    <nav class="crumbs" aria-label="מיקום באתר"><a href="./">דף הבית</a> / צור קשר</nav>
+    <h1 class="sentence">נשמח לשמוע מכם</h1>
     <p class="lead">ספרו לנו על החופשה שאתם רוצים, ונחזור אליכם בהקדם.</p>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
-      <a class="btn btn-orange" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a>
-      <a class="btn btn-outline" href="#contact-lead">השאירו פרטים</a>
+    <div class="btn-row"><a class="btn btn-gold" href="https://wa.me/972555635730" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a><a class="btn btn-line" href="#details">השאירו פרטים</a></div>
+  </div>
+</section>
+<section class="section tight" aria-label="דרכי יצירת קשר">
+  <div class="wrap">
+    <div class="ways">
+      <a href="https://wa.me/972555635730" target="_blank" rel="noopener"><span class="how">וואטסאפ</span><span class="what">שלחו הודעה</span><span class="sub">הדרך המהירה ביותר לקבל מענה</span></a>
+      <a href="tel:+972555635730"><span class="how">טלפון</span><span class="what" dir="ltr" style="text-align:right">055-563-5730</span><span class="sub">זמינים בשעות הפעילות, 08:00–18:00</span></a>
+      <a href="mailto:eastandwestltd2021@gmail.com"><span class="how">אימייל</span><span class="what">כתבו לנו</span><span class="sub">לשאלות, הצעות ומסמכים</span></a>
     </div>
   </div>
-  <div class="hero-panel p-navy"><div class="big">שלום</div><div class="small">אנחנו כאן לכל שאלה</div></div>
-</div></section>
+</section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <div class="lead-banner">
-    <h2>תנו לנו לתכנן עבורכם את החופשה</h2>
-    <p>מלאו את הפרטים והמשיכו לוואטסאפ לשליחת הבקשה. נחזור עם הצעה שמתאימה לכם.</p>
+<section class="section bg-ink" id="details" aria-labelledby="lead-title">
+  <div class="wrap plan">
+    <div class="plan-copy">
+      <h2 id="lead-title">תנו לנו לתכנן עבורכם את החופשה</h2>
+      <p>מלאו את הפרטים והמשיכו לוואטסאפ לשליחת הבקשה. נחזור עם הצעה שמתאימה לכם.</p>
+    </div>
     <form id="contact-lead" class="lb-form">
       <div class="lb-row">
         <label class="lb-field"><span>שם מלא</span><input name="name" required placeholder="שם מלא" autocomplete="name" aria-label="שם מלא"></label>
         <label class="lb-field"><span>מספר טלפון</span><input name="phone" type="tel" inputmode="tel" minlength="8" maxlength="24" required placeholder="טלפון" autocomplete="tel" dir="ltr" aria-label="טלפון"></label>
-        <label class="lb-field"><span>כתובת מייל — לא חובה</span><input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr" aria-label="מייל"></label>
+        <label class="lb-field"><span>כתובת מייל (לא חובה)</span><input name="email" type="email" placeholder="מייל" autocomplete="email" dir="ltr" aria-label="מייל"></label>
       </div>
       <fieldset class="lb-flight">
         <legend>האם כבר סגרתם טיסה?</legend>
@@ -63,7 +75,36 @@
       <button class="lb-submit" type="submit">המשך לוואטסאפ</button>
     </form>
   </div>
-  <script>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="word">EAST AND WEST</span>
+        <p>סוכנות נסיעות שמתכננת חופשות בתאילנד, באירופה ובעולם, עם איש קשר אחד שמלווה אתכם לאורך כל הדרך.</p>
+      </div>
+      <div><h2>יעדים בתאילנד</h2><ul class="two"><li><a href="destinations/bangkok.html">בנגקוק</a></li><li><a href="destinations/phuket.html">פוקט</a></li><li><a href="destinations/koh-samui.html">קו סמוי</a></li><li><a href="destinations/krabi.html">קרבי</a></li><li><a href="destinations/chiang-mai.html">צ'יאנג מאי</a></li><li><a href="destinations/pattaya.html">פאטאיה</a></li><li><a href="destinations/hua-hin.html">הואה הין</a></li><li><a href="destinations/koh-phangan.html">קו פאנגאן</a></li><li><a href="destinations/khao-lak.html">קאו לאק</a></li><li><a href="destinations/phi-phi.html">פי פי</a></li></ul></div>
+      <div><h2>יעדים באירופה</h2><ul><li><a href="destinations/paris.html">פריז</a></li><li><a href="destinations/rome.html">רומא</a></li><li><a href="destinations/barcelona.html">ברצלונה</a></li><li><a href="destinations/london.html">לונדון</a></li><li><a href="destinations/prague.html">פראג</a></li></ul></div>
+      <div><h2>יצירת קשר</h2><ul>
+        <li><a href="https://wa.me/972555635730" target="_blank" rel="noopener">וואטסאפ</a></li>
+        <li><a href="tel:+972555635730" dir="ltr">055-563-5730</a></li>
+        <li><a href="mailto:eastandwestltd2021@gmail.com">אימייל</a></li>
+        <li><a href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener">אינסטגרם</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener">פייסבוק</a></li>
+        <li><a href="https://www.tiktok.com/@eastandwestltd" target="_blank" rel="noopener">טיקטוק</a></li>
+        <li><a href="destinations/agents.html">דרושים סוכנים</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>© 2021 East &amp; West. כל הזכויות שמורות. מחירים והצעות מוצגים לפי תאריך ויעד, וכפופים לאישור בזמן ההזמנה.</p>
+      <p><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a></p>
+    </div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/972555635730" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg><span>וואטסאפ</span></a>
+<script src="ew.js" defer></script>
+<script>
     document.getElementById('contact-lead').addEventListener('submit', function (e) {
       e.preventDefault();
       var f = new FormData(this);
@@ -75,72 +116,5 @@
       window.open('https://wa.me/972555635730?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   </script>
-  <style>
-    .lead-banner{background:linear-gradient(120deg,#0B2545 0%,#13315C 45%,#1B6CA8 75%,#2AA8C4 100%);color:#fff;border-radius:28px;padding:48px 44px;margin:0 0 40px;box-shadow:0 26px 60px rgba(11,37,69,.25);text-align:center}
-    .lead-banner h2{color:#fff;font-size:34px;margin:0 0 10px;text-shadow:0 0 18px rgba(127,227,210,.45)}
-    .lead-banner>p{color:#e6f0fb;font-size:18px;margin:0 0 28px}
-    .lb-form{display:flex;flex-direction:column;gap:14px;max-width:880px;margin:0 auto;text-align:right}
-    .lb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .lb-form input[type=text],.lb-form input:not([type]),.lb-form input[type=email]{width:100%;padding:15px 20px;border-radius:999px;border:0;background:#fff;color:#0B2545;font:inherit;font-size:16px;box-sizing:border-box}
-    .lb-form input:focus{outline:3px solid #7FE3D2;outline-offset:2px}
-    .lb-flight{border:0;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
-    .lb-flight legend{width:100%;text-align:center;font-weight:900;font-size:20px;margin-bottom:6px;text-shadow:0 0 14px rgba(127,227,210,.5)}
-    .lb-flight label{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:11px 20px;border-radius:999px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px}
-    .lb-flight input{accent-color:#7FE3D2;width:16px;height:16px}
-    .lb-flight label:has(input:checked){background:#7FE3D2;color:#0B2545;border-color:#7FE3D2}
-    .lb-consent{font-size:14px;color:#dbe7f5;display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px}
-    .lb-submit{align-self:center;width:260px;max-width:100%;background:#0B2545;color:#fff;border:0;border-radius:999px;padding:16px 24px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 0 18px rgba(127,227,210,.5)}
-    .lb-submit:hover{background:#13315C}
-    @media (max-width:860px){.lead-banner{padding:32px 20px}.lb-row{grid-template-columns:1fr}.lead-banner h2{font-size:26px}}
-  </style>
-  <div class="contact-banners">
-    <a class="contact-banner wa-banner" href="https://wa.me/972555635730" target="_blank" rel="noopener">
-      <span class="cb-label">וואטסאפ</span>
-      <span class="cb-title">שלחו הודעה</span>
-      <span class="cb-sub">הדרך המהירה ביותר לקבל מענה</span>
-      <span class="cb-go">לפתיחת שיחה ←</span>
-    </a>
-    <a class="contact-banner call-banner" href="tel:+972555635730">
-      <span class="cb-label">טלפון</span>
-      <span class="cb-title">התקשרו עכשיו</span>
-      <span class="cb-sub">זמינים בשעות הפעילות</span>
-      <span class="cb-go">לחיוג ←</span>
-    </a>
-    <a class="contact-banner mail-banner" href="mailto:eastandwestltd2021@gmail.com">
-      <span class="cb-label">אימייל</span>
-      <span class="cb-title">כתבו לנו</span>
-      <span class="cb-sub">לשאלות, הצעות ומסמכים</span>
-      <span class="cb-go">לשליחת מייל ←</span>
-    </a>
-  </div>
-  <p style="margin-top:24px; text-align:center;"><strong>שעות פעילות:</strong> 08:00–18:00</p>
-  <style>
-    .contact-banners{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .contact-banner{display:flex;flex-direction:column;gap:8px;padding:34px 28px;border-radius:20px;text-decoration:none;color:#fff;min-height:220px;box-shadow:0 18px 40px rgba(11,37,69,.18);transition:transform .2s,box-shadow .2s}
-    .contact-banner:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(11,37,69,.26)}
-    .wa-banner{background:linear-gradient(135deg,#128C7E,#25D366)}
-    .call-banner{background:linear-gradient(135deg,#0B2545,#13315C)}
-    .mail-banner{background:linear-gradient(135deg,#1B6CA8,#2AA8C4)}
-    .cb-label{font-size:13px;letter-spacing:.12em;opacity:.85;font-weight:700}
-    .cb-title{font-size:28px;font-weight:900;line-height:1.2}
-    .cb-sub{font-size:16px;opacity:.9}
-    .cb-go{margin-top:auto;font-weight:700;font-size:16px;background:rgba(255,255,255,.18);align-self:flex-start;padding:10px 18px;border-radius:999px}
-    @media (max-width:760px){.contact-banners{grid-template-columns:1fr}.contact-banner{min-height:0}}
-  </style>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-<img src="logo.webp" alt="East and West">
-<div class="foot-dest" style="line-height:2; font-size:14px;"><strong>יעדים בתאילנד:</strong> <a href="destinations/bangkok.html">בנגקוק</a> · <a href="destinations/phuket.html">פוקט</a> · <a href="destinations/koh-samui.html">קו סמוי</a> · <a href="destinations/krabi.html">קרבי</a> · <a href="destinations/chiang-mai.html">צ'יאנג מאי</a> · <a href="destinations/pattaya.html">פאטאיה</a> · <a href="destinations/hua-hin.html">הואה הין</a> · <a href="destinations/koh-phangan.html">קו פאנגאן</a> · <a href="destinations/khao-lak.html">קאו לאק</a> · <a href="destinations/phi-phi.html">פי פי</a><br><strong>יעדים באירופה:</strong> <a href="destinations/paris.html">פריז</a> · <a href="destinations/rome.html">רומא</a> · <a href="destinations/barcelona.html">ברצלונה</a> · <a href="destinations/london.html">לונדון</a> · <a href="destinations/prague.html">פראג</a></div>
-<div><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a></div>
-<div><a href="https://www.instagram.com/eastandwest2021/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61570224022534" target="_blank" rel="noopener">Facebook</a></div>
-</div></footer>
-<script type="module" src="bg-three.js"></script>
-<script src="site-nav.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="site-polish.js"></script>
-<script src="social-bar.js"></script>
 </body>
 </html>
