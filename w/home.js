@@ -1,6 +1,6 @@
 /* Home: the deck and its map, the sentence that draws a route, the windows, and the globe on demand */
 (() => {
-const { $, $$, calm } = EW, d = document, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ROOT = document.currentScript && document.currentScript.src ? new URL('..', document.currentScript.src).href : ''; const { $, $$, calm } = EW, d = document, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* deck */
 const rail = $('.rail');
@@ -43,7 +43,7 @@ if (comp) {
   };
   const width = s => { if (CSS.supports('field-sizing', 'content')) return; const p = d.createElement('span'); p.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit'; p.textContent = s.options[s.selectedIndex].text; s.parentNode.appendChild(p); s.style.width = p.offsetWidth + 10 + 'px'; p.remove(); };
   const run = () => { $$('select', f).forEach(width); const v = Object.fromEntries(new FormData(f)), q = { who: v.who, month: +v.month, nights: +v.nights, want: v.want }, { s, t } = plan(q), nt = n => n === 1 ? 'לילה אחד' : n + ' לילות';
-    legs.innerHTML = s.map((x, i) => `<li style="--i:${i}"><i>${x.n}</i><b><a href="destinations/${x.k}.html">${THN[x.k]}</a></b><span>${x.n === 1 ? 'לילה' : 'לילות'}</span></li>`).join(''); why.textContent = t;
+    legs.innerHTML = s.map((x, i) => `<li style="--i:${i}"><i>${x.n}</i><b><a href="${ROOT}destinations/${x.k}.html">${THN[x.k]}</a></b><span>${x.n === 1 ? 'לילה' : 'לילות'}</span></li>`).join(''); why.textContent = t;
     const big = innerWidth > 900; map.o.dx = big ? .235 : 0; map.fit(s.map(x => x.k), big ? 1.42 : 1.5, big ? 330 : 150); map.route(s);
     const W = f.want.options[f.want.selectedIndex].text; send.href = EW.WA + '?text=' + encodeURIComponent(`היי, אשמח להצעה לטיול בתאילנד.\nמי נוסע: ${v.who}\nמתי: ${MON[q.month]}\nכמה זמן: ${nt(q.nights)}\nמה מחפשים: ${W}\nהמסלול שיצא באתר: ${s.map(x => THN[x.k] + ' ' + nt(x.n)).join(', ')}`); };
   f.addEventListener('change', run); f.addEventListener('submit', e => e.preventDefault()); const now = new Date(); f.month.value = String((now.getMonth() + 2) % 12);
