@@ -26,7 +26,7 @@ const vs = $('.vs'); if (vs) {
 
 /* the price sun: every choice moves it up or down */
 const pr = $('.pr-f'); if (pr) {
-  const sun = $('.pr-sun'), t = $('.pr-t'), a = $('.go', pr), T = [[2, 'הגרסה החסכונית'], [4, 'באמצע הדרך'], [6, 'חופשה מפנקת'], [9, 'הגרסה היוקרתית']];
+  const sun = $('.pr-sun'), t = $('.pr-t'), a = $('.gb, .go', pr), T = [[2, 'הגרסה החסכונית'], [4, 'באמצע הדרך'], [6, 'חופשה מפנקת'], [9, 'הגרסה היוקרתית']];
   const run = () => { const c = $$('input:checked', pr), s = c.reduce((x, i) => x + +i.dataset.v, 0), h = sun.parentNode.clientHeight, y = (h - 150) * (1 - s / 8) * .78; sun.style.setProperty('--sy', y.toFixed(0) + 'px'); t.textContent = T.find(x => s <= x[0])[1]; a.href = WA + '?text=' + encodeURIComponent('היי, אשמח להצעת מחיר לתאילנד.\n' + c.map(i => i.dataset.l + ': ' + i.value).join('\n')); };
   pr.addEventListener('change', run); addEventListener('resize', run); run();
 }

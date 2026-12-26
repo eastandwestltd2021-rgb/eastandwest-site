@@ -122,7 +122,7 @@
 .rail.wide{padding-inline-start:var(--g)}.rail.wide .card{scroll-margin-inline-start:var(--g)}
 .eu-c .cv-box{height:clamp(360px,44vw,calc(640*var(--u)))!important;--iw:var(--diw)!important;--ih:var(--dih)!important;--by:var(--dby)!important;--py:var(--dpy,.5)!important;--x0:var(--dx0,.015)!important;--x1:var(--dx1,.985)!important;--adv:var(--dadv)!important;--cap:var(--dcap,.66)!important}ul.nx{display:block}.nx>li>.eu-c{display:block}
 @media (max-width:760px){.eu-c .cv-box{--iw:var(--miw)!important;--ih:var(--mih)!important;--by:var(--mby)!important;--py:var(--mpy,.5)!important}}
-.film.one{grid-template-columns:1fr}.cmp thead td{width:16%}.fm textarea{resize:vertical;min-height:104px}
+.strip.one{grid-template-columns:1fr}.cmp thead td{width:16%}.fm textarea{resize:vertical;min-height:104px}
 @media (max-width:900px){.mh-a{padding-top:30px}.pr-t{color:#fff}main>.gl:first-child .gl-s{margin-top:58px}}
-@media (max-width:760px){.film.one figure{flex:0 0 100%}.cmp th[scope=row],.cmp thead td{width:24%}.cmp th[scope=row]{font-size:calc(13.5*var(--u))}}
+@media (max-width:760px){.strip.one figure{flex:0 0 100%}.cmp th[scope=row],.cmp thead td{width:24%}.cmp th[scope=row]{font-size:calc(13.5*var(--u))}}
 @media (max-width:420px){.vb .mo{gap:4px 8px}.vb .mo button{font-size:calc(17.5*var(--u))}}
