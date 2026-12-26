@@ -4,7 +4,7 @@ const d = document, root = d.documentElement, $ = (s, c = d) => c.querySelector(
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let moving = !calm; try { if (localStorage.ewStill === '1') moving = false; } catch (e) {}
 const mover = new Set();
-const setMoving = on => { moving = on; root.classList.toggle('motion-off', !on); try { localStorage.ewStill = on ? '0' : '1'; } catch (e) {} mover.forEach(f => f(on)); $$('.still').forEach(b => { b.setAttribute('aria-pressed', String(!on)); b.setAttribute('aria-label', on ? 'עצירת התנועה בתמונות' : 'הפעלת התנועה בתמונות'); b.innerHTML = on ? '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg>' : '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.500 1.800v12.400L14 8z"/></svg>'; }); };
+const setMoving = on => { moving = on; root.classList.toggle('motion-off', !on); try { localStorage.ewStill = on ? '0' : '1'; } catch (e) {} mover.forEach(f => f(on)); $$('.still-t').forEach(b => { b.textContent = on ? 'עצירת תנועה' : 'הפעלת תנועה'; b.setAttribute('aria-pressed', String(!on)); }); $$('.still').forEach(b => { b.setAttribute('aria-pressed', String(!on)); b.setAttribute('aria-label', on ? 'עצירת התנועה בתמונות' : 'הפעלת התנועה בתמונות'); b.innerHTML = on ? '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg>' : '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.500 1.800v12.400L14 8z"/></svg>'; }); };
 
 /* header */
 const top = $('.top'), idx = $('.index'), burger = $('.menu-b');
@@ -78,6 +78,6 @@ const loop = t => {
     if (o.boat) t3(o.boat, mx * 9 * k + Math.sin(t / 2600) * 2.2 * k, p * H * .04 + Math.sin(t / 1500) * 3 * k, Math.sin(t / 1900) * .55 * k); }
 };
 if (!calm) requestAnimationFrame(loop);
-$$('.still').forEach(b => b.addEventListener('click', () => setMoving(!moving))); setMoving(moving);
+$$('.still, .still-t').forEach(b => b.addEventListener('click', () => setMoving(!moving))); setMoving(moving);
 window.EW = { $, $$, calm, covers, get moving() { return moving; }, onMove: f => mover.add(f), WA: 'https://wa.me/972555635730' };
 })();
