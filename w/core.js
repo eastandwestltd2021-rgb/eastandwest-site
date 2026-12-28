@@ -12,9 +12,9 @@ if (top) {
   let last = scrollY, tick = 0;
   const paint = () => { tick = 0; const y = scrollY, open = idx && idx.classList.contains('open'); top.classList.toggle('stuck', y > 40 && !open); if (Math.abs(y - last) > 6) { top.classList.toggle('away', y > last && y > 420 && !open); last = y; } };
   addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(paint); }, { passive: true }); paint();
-  const setOpen = on => { idx.classList.toggle('open', on); burger.setAttribute('aria-expanded', String(on)); burger.setAttribute('aria-label', on ? 'סגירת התפריט' : 'פתיחת התפריט'); root.style.overflow = on ? 'hidden' : ''; top.classList.toggle('over', on); if (on) { top.classList.remove('away', 'stuck'); $$('.index-pic img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); } else paint(); };
-  $$('[data-index]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); setOpen(!idx.classList.contains('open')); }));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && idx.classList.contains('open')) { setOpen(false); burger.focus(); } });
+  let opener = null; const setOpen = on => { idx.classList.toggle('open', on); $$('main,.foot,.dock,.lb,.bar').forEach(e => { e.inert = on; }); burger.setAttribute('aria-expanded', String(on)); burger.setAttribute('aria-label', on ? 'סגירת התפריט' : 'פתיחת התפריט'); root.style.overflow = on ? 'hidden' : ''; top.classList.toggle('over', on); if (on) { top.classList.remove('away', 'stuck'); $$('.index-pic img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); } else paint(); };
+  $$('[data-index]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const on = !idx.classList.contains('open'); if (on) opener = b; setOpen(on); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && idx.classList.contains('open')) { setOpen(false); (opener && opener.offsetParent ? opener : burger).focus(); } });
   idx.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
   const pics = {}; $$('.index-pic img').forEach(im => pics[im.dataset.k] = im);
   $$('.index-names a').forEach(a => { const f = () => { $$('.index-pic img.on').forEach(i => i.classList.remove('on')); const im = pics[a.dataset.k]; if (im) im.classList.add('on'); }; a.addEventListener('pointerenter', f); a.addEventListener('focus', f); });
@@ -79,5 +79,5 @@ const loop = t => {
 };
 if (!calm) requestAnimationFrame(loop);
 $$('.still, .still-t').forEach(b => b.addEventListener('click', () => setMoving(!moving))); setMoving(moving);
-window.EW = { $, $$, calm, covers, get moving() { return moving; }, onMove: f => mover.add(f), WA: 'https://wa.me/972555635730' };
+window.EW = { $, $$, calm, covers, get moving() { return moving; }, setMoving, onMove: f => mover.add(f), WA: 'https://wa.me/972555635730' };
 })();

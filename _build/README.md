@@ -1,14 +1,15 @@
-# Site generator
+# איך בונים את האתר
 
-Every page of the site is generated. Do not edit the HTML by hand: change the
-generator and rebuild, otherwise the next build overwrites the edit.
+העמודים נבנים מהתיקייה `_build/new`. מריצים לפי הסדר:
 
-    python3 _build/run.py
+```
+cd _build/new
+python3 home.py    # עמוד הבית, הסרט ונתוני המדריך
+python3 pages.py   # עמוד לכל עיר, העברות וטיסות פנים, VIP
+python3 site.py    # תפריט, תיקוני עובדות, טפסים, מפת אתר והגדרות אבטחה
+```
 
-- `build.py`   page templates and the core content (reads the original copy from git commit 5cfc96c)
-- `content.py` attractions, day trips, tips and FAQs for the 15 destinations
-- `imglib.py`  responsive AVIF/WebP derivatives in `media/p/` (cached in `img-cache.json`)
-- `run.py`     builds all pages, `sitemap.xml` and `vercel.json`
-
-`ew.css` and `ew.js` in the repo root are edited directly.
-This folder is excluded from the deployment by `.vercelignore`.
+- הטקסטים של הערים: `_build/data/cities/*.json`. המסלולים המוכנים: `_build/data/packages.json`.
+- הסרט: `_build/src/film.js` (הבימוי והקצב) ו־`film-engine.js` (הציור). דורש `esbuild`.
+- אחרי כל שינוי מריצים את `site.py`: הוא מעדכן את מספרי הגרסה ואת הגדרות האבטחה ב־`vercel.json`.
+- `run.py` ו־`build.py` הם המחולל הישן. לא להריץ: הוא דורס את האתר.

@@ -1,3 +1,4 @@
+raise SystemExit("OLD GENERATOR: it would overwrite the current site. Use: cd _build/new && python3 home.py && python3 pages.py && python3 site.py")
 #!/usr/bin/env python3
 """Build every page of the East & West site, then the sitemap and Vercel config."""
 import os, sys, json, glob

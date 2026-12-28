@@ -1,1 +1,15 @@
+# working files and leftovers: kept here, never served to visitors
 _build
+*.md
+how.html
+logo-options
+logo-options.html
+logo.webp
+media/photos
+media/p
+media/*.mp4
+media/card-family.jpg
+media/card-world.jpg
+ew.css
+ew.js
+fonts

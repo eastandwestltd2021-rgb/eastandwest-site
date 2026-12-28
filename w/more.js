@@ -6,7 +6,7 @@ const pick = (bs, i) => bs.forEach((b, j) => b.setAttribute('aria-pressed', Stri
 /* thailand by month */
 const mh = $('.mh'); if (mh) {
   const D = JSON.parse($('#mh-d').textContent), bs = $$('.mo button', mh), out = $('.mo-r', mh), svg = $('.mh-map svg'), map = new ThMap(svg, { calm, around: true });
-  const cam = ms => { const big = innerWidth > 900; map.o.dx = big ? .22 : .02; const w = svg.clientWidth, h = svg.clientHeight, a = TH.pos['chiang-mai'][1], z = TH.pos['phi-phi'][1], t = big ? .19 : .27, b = big ? .93 : .92, H = (z - a) / (b - t), W = H * w / h; map.to([TH.pos.bangkok[0] + (big ? .21 * W : .02 * W), a - t * H + H / 2, W], ms); };
+  const cam = ms => { const big = innerWidth > 900; map.o.dx = big ? .22 : .02; const w = svg.clientWidth, h = svg.clientHeight, a = TH.pos['chiang-mai'][1], z = TH.pos['phi-phi'][1], t = big ? .19 : .16, b = big ? .93 : .92, H = (z - a) / (b - t), W = H * w / h; map.to([TH.pos.bangkok[0] + (big ? .21 * W : .02 * W), a - t * H + H / 2, W], ms); };
   const run = i => { pick(bs, i); for (const k in D.m) { const g = map.dots[k].g; g.classList.remove('g0', 'g1', 'g2'); g.classList.add('g' + D.m[k][i]); }
     const top = Object.keys(D.m).filter(k => D.m[k][i] === 2), best = top.length ? top : Object.keys(D.m).filter(k => D.m[k][i] === 1); out.innerHTML = `<h2>${top.length ? 'הכי נעים' : 'חודש מעבר, אבל אפשר'} ב${MON[i]}</h2><div class="mo-n">${best.map(k => `<a href="destinations/${k}.html">${THN[k]}</a>`).join('')}</div><p>${D.t[i]}</p>`; };
   bs.forEach((b, i) => b.addEventListener('click', () => run(i))); map.put([215, 440, 900]); cam(2200); run(now); addEventListener('resize', () => cam(0));
