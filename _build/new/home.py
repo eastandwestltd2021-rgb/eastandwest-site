@@ -12,7 +12,7 @@ def cut(s, start):
         d += -1 if t.group(1) else 1
         if d == 0: return s[:start] + s[start + t.end():]
     raise SystemExit('unbalanced')
-NAV = [('destinations/', 'כל היעדים', ' data-index'), ('thailand-attractions.html', 'מה עושים בתאילנד', ''), ('thailand-transfers.html', 'העברות וטיסות פנים', ''), ('vip.html', 'VIP', ''), ('services.html', 'חבילות וטיולים', ''), ('destinations/europe.html', 'אירופה', ''), ('contact.html', 'צור קשר', '')]
+NAV = [('destinations/', 'כל היעדים', ' data-index'), ('thailand-attractions.html', 'מה עושים בתאילנד', ''), ('thailand-transfers.html', 'העברות וטיסות פנים', ''), ('vip.html', 'VIP', ''), ('services.html', 'חבילות וטיולים', ''), ('special.html', 'מיוחדות', ''), ('destinations/europe.html', 'אירופה', ''), ('contact.html', 'צור קשר', '')]
 def nav(s, base=''):
     s = re.sub(r'(<nav class="nav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + ''.join(f'<a href="{base}{h}"{x}>{t}</a>' for h, t, x in NAV) + m.group(2), s, count=1, flags=re.S)
     side = f'<a href="{base}thailand-attractions.html">מה עושים בתאילנד, עיר אחרי עיר</a><a href="{base}thailand-transfers.html">העברות וטיסות פנים</a><a href="{base}vip.html">שירות VIP</a>'
@@ -20,6 +20,9 @@ def nav(s, base=''):
         s = re.sub(r'(<nav class="index-side"[^>]*>)', lambda m: m.group(1) + side, s, count=1)
         foot = ''.join(f'<li><a href="{base}{h}">{t}</a></li>' for h, t in [('thailand-attractions.html', 'מה עושים בתאילנד'), ('thailand-transfers.html', 'העברות וטיסות פנים'), ('vip.html', 'שירות VIP')])
         s = re.sub(r'(<h2>מתכננים</h2><ul>)', lambda m: m.group(1) + foot, s, count=1)
+    if 'special.html">חופשות מיוחדות' not in s:  # the special trips: once in the side menu, once in the footer
+        s = re.sub(r'(<nav class="index-side"[^>]*>)', lambda m: m.group(1) + f'<a href="{base}special.html">חופשות מיוחדות</a>', s, count=1)
+        s = re.sub(r'(<h2>מתכננים</h2><ul>)', lambda m: m.group(1) + f'<li><a href="{base}special.html">חופשות מיוחדות</a></li>', s, count=1)
     return s.replace('© 2021 East', '© 2026 East')
 def assets(s):
     """every css and js link carries the hash of its file, because /w/ is cached for a year"""
@@ -43,7 +46,7 @@ def build():
     s = re.sub(r'<link rel="preload" as="image"[^>]*seat-[^>]*>', '', s)
     pre = '<link rel="preload" as="image" type="image/avif" href="media/c/lagoon-0.avif" media="(min-width:761px)" fetchpriority="high"><link rel="preload" as="image" type="image/avif" href="media/c/lagoon-0-m.avif" media="(max-width:760px)" fetchpriority="high">'
     s = one(s, '<script>if(window.WebGL2RenderingContext', pre + '<script>if(window.WebGL2RenderingContext')
-    s = one(s, '<link rel="stylesheet" href="w/rooms.css?v=249b2dc5">', '<link rel="stylesheet" href="w/rooms.css"><link rel="stylesheet" href="w/plus.css">')
+    s = one(s, '<link rel="stylesheet" href="w/rooms.css?v=249b2dc5">', '<link rel="stylesheet" href="w/rooms.css"><link rel="stylesheet" href="w/plus.css"><link rel="stylesheet" href="w/ideas.css">')
     T = 'חופשה בתאילנד: טיסות, מלונות, העברות ושירות VIP | East &amp; West'; DESC = 'חופשה בתאילנד בהתאמה אישית: טיסות, מלונות, העברות פרטיות, טיסות פנים, אטרקציות ושירות VIP. איש קשר אחד בעברית והצעה תוך 24 שעות.'
     old_t = re.search(r'<title>(.*?)</title>', s).group(1); old_d = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
     s = s.replace(old_t, T).replace(old_d, DESC)
@@ -73,7 +76,7 @@ def build():
         body = re.sub(r'<a class="gb" href="https://wa\.me/[^"]*"[^>]*>.*?</a>', lambda m: P.cta(f'הצעה ל{he}', f'היי, נשמח להצעה לחופשה ב{he}.', 'סרט היעדים', skip='where'), body, count=1, flags=re.S)
         body = re.sub(r'<a class="ob" href="[^"]*">[^<]*</a>', f'<a class="ob" href="destinations/{slug}-attractions.html">מה עושים ב{he}</a>', body, count=1)
         f = f[:art] + body + f[mm.end():]
-    s = s[:a] + f + '</section>' + P.services() + P.packs() + P.vip() + P.guide() + s[b + len('</section>'):]
+    s = s[:a] + f + '</section>' + P.services() + P.packs() + P.ideas() + P.vip() + P.guide() + s[b + len('</section>'):]
     # questions
     a = s.index('<div class="fq-l">'); b = s.index('</div></div></section>', a)
     s = s[:a] + '<div class="fq-l">' + ''.join(f'<details name="faq"{" open" if i == 0 else ""}><summary>{q}<i aria-hidden="true"></i></summary><p>{t}</p></details>' for i, (q, t) in enumerate(FAQ)) + s[b:]
