@@ -27,6 +27,7 @@
 .kc h2,.kc h3{font:800 clamp(26px,2.1vw,calc(35*var(--u)))/1.08 var(--serif);font-stretch:68%;color:#2B1A08;text-wrap:balance}
 .kc p{line-height:1.55;color:#5b4020}
 .kc .gb{width:100%}
+.kc .tl{color:#7A4206}
 .kc small{font-size:calc(14.5*var(--u));line-height:1.45;color:#76593a}
 .ch{display:flex;flex-wrap:wrap;gap:8px}
 .ch button{padding:9px 16px 10px;min-height:44px;border-radius:99px;border:1.5px solid #d9b881;background:#fff;color:#3A1D02;font-weight:650;font-size:calc(16*var(--u));line-height:1.2;transition:background .2s,color .2s,border-color .2s}
